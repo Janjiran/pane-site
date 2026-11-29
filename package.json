@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "wrangler dev --var DEV:1",
-    "deploy": "scripts/deploy.sh"
+    "deploy": "scripts/deploy.sh",
+    "check": "node src/worker.check.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.157.0"

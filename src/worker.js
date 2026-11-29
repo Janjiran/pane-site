@@ -1,6 +1,8 @@
 // Static site plus `/download/<file>` served from the R2 bucket (the notarized Pane Relay DMG, uploaded
 // by pane-agent/scripts/release.sh). Everything else is a static asset.
 const BOT = /bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless|lighthouse|facebookexternalhit|whatsapp/i;
+/** A source tag carried by a link: the app's `s=app-…`, `/get/<source>`, the pages' own download buttons. */
+const SOURCE = /^[a-z0-9-]{1,32}$/;
 
 export default {
   async fetch(request, env, ctx) {
@@ -18,13 +20,19 @@ export default {
         return Response.redirect(url.toString(), 301);
       }
     }
+    // `/i` is the installer script (`curl -fsSL https://pane.video/i | sh`, which Pane types into Terminal for
+    // "Install it on this Mac"); `/i/<step>` is that script saying how far it got.
+    const install = /^\/i(?:\/(already|opened|failed-[a-z]{1,16}))?$/.exec(url.pathname);
+    if (install) return installer(request, env, ctx, url, install[1]);
     const match = /^\/download\/([A-Za-z0-9._-]+)$/.exec(url.pathname);
     if (!match) return page(request, env, ctx, url);
     const object = await env.DOWNLOADS.get(match[1]);
     if (!object) return new Response('Not found', { status: 404 });
     // Only the DMG: the app's own update check fetches latest.json from here a few times a day.
-    if (request.method === 'GET' && match[1].endsWith('.dmg') && firstChunk(request)) {
-      ctx.waitUntil(capture(env, 'relay_downloaded', { file: match[1], device: device(request) }));
+    if (request.method === 'GET' && match[1].endsWith('.dmg') && firstChunk(request) && !BOT.test(request.headers.get('user-agent') ?? '')) {
+      // `s` says which page or app screen the download came from (`/get` passes its own source on).
+      const from = source(url.searchParams.get('s'));
+      ctx.waitUntil(capture(env, 'relay_downloaded', { file: match[1], device: device(request, from), source: from }));
     }
     const headers = new Headers();
     object.writeHttpMetadata(headers);
@@ -34,6 +42,29 @@ export default {
     return new Response(request.method === 'HEAD' ? null : object.body, { headers });
   },
 };
+
+/**
+ * The installer script as plain text, never cached, and its steps as `relay_install` events: `started` when curl
+ * fetches the script (a browser reading it is not an installation), then what the script reports: `opened`,
+ * `already` (Pane Relay was there, it was only opened) or `failed-<why>`.
+ */
+async function installer(request, env, ctx, url, step) {
+  const run = request.method === 'GET' && /^(curl|PaneRelayInstaller)\//.test(request.headers.get('user-agent') ?? '');
+  if (step) {
+    if (run) ctx.waitUntil(capture(env, 'relay_install', { step }));
+    return new Response(null, { status: 204 });
+  }
+  const script = await env.ASSETS.fetch(new Request(new URL('/install.sh', url), { method: 'GET' }));
+  if (script.status !== 200) return new Response('Not found', { status: 404 });
+  if (run) ctx.waitUntil(capture(env, 'relay_install', { step: 'started' }));
+  return new Response(request.method === 'HEAD' ? null : script.body, {
+    headers: {
+      'content-type': 'text/plain; charset=utf-8',
+      'cache-control': 'no-store',
+      'strict-transport-security': 'max-age=31536000',
+    },
+  });
+}
 
 /** A static asset. Pages are counted (no cookie, no identifier); images may be cached for a week. */
 async function page(request, env, ctx, url) {
@@ -46,17 +77,34 @@ async function page(request, env, ctx, url) {
   response.headers.set('strict-transport-security', 'max-age=31536000');
   if (url.pathname.startsWith('/img/') && asset.status === 200) response.headers.set('cache-control', 'public, max-age=604800');
   const isPage = request.method === 'GET' && asset.status === 200 && (asset.headers.get('content-type') ?? '').includes('text/html');
-  if (isPage && !url.pathname.startsWith('/review') && !BOT.test(request.headers.get('user-agent') ?? '')) {
+  if (isPage && !url.pathname.startsWith('/review') && visitor(request)) {
+    // Where a link to the page came from: the app's own links and the "send to my Mac" share carry `s`.
+    const from = source(alias?.[1] ?? url.searchParams.get('s') ?? url.searchParams.get('utm_source'));
     ctx.waitUntil(capture(env, '$pageview', {
       $pathname: pathname,
       $current_url: `${url.origin}${pathname}`,
       $referring_domain: referrer(request),
-      device: device(request),
-      // Where a link to the page came from: the app's own links and the "send to my Mac" share carry `s`.
-      source: alias?.[1] ?? url.searchParams.get('s') ?? url.searchParams.get('utm_source') ?? undefined,
+      device: device(request, from),
+      source: from,
     }));
   }
   return response;
+}
+
+/**
+ * A person opening a page: not a crawler by name, not a prefetch, and a real navigation. Browsers send
+ * `Sec-Fetch-Mode: navigate` (Safari since 16.4); scripts and the crawlers the name list misses do not, and they
+ * were about a third of the page views counted before this check (written 26 Nov 2026).
+ */
+function visitor(request) {
+  if (BOT.test(request.headers.get('user-agent') ?? '')) return false;
+  if (/prefetch|prerender/.test(request.headers.get('sec-purpose') ?? request.headers.get('purpose') ?? '')) return false;
+  return request.headers.get('sec-fetch-mode') === 'navigate';
+}
+
+/** The tag as given, or undefined when it is missing or not a plain tag (anyone can type a query string). */
+function source(value) {
+  return value && SOURCE.test(value) ? value : undefined;
 }
 
 /** A download, not a HEAD probe or a later range of the same file (Safari fetches a DMG in pieces). */
@@ -65,12 +113,16 @@ function firstChunk(request) {
   return !range || /^bytes=0-/.test(range);
 }
 
-/** phone, tablet, mac or other, from the user agent. An iPad asking for the desktop site reads as mac. */
-function device(request) {
+/**
+ * phone, tablet, mac or other, from the user agent. An iPad asks for the desktop site and reads as a Mac, so a
+ * visit that came from the app's own links (`app-…`, which only open on an iPhone or iPad) counts as a tablet.
+ */
+function device(request, from) {
   const ua = request.headers.get('user-agent') ?? '';
   if (/iPhone|iPod|Android.*Mobile/.test(ua)) return 'phone';
   if (/iPad|Android/.test(ua)) return 'tablet';
-  return /Macintosh/.test(ua) ? 'mac' : 'other';
+  if (/Macintosh/.test(ua)) return from?.startsWith('app-') ? 'tablet' : 'mac';
+  return 'other';
 }
 
 /** The site that linked here, or `$direct`. Never the full referring address. */

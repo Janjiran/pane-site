@@ -29,13 +29,20 @@
       <p class="meta">Nothing happened? <a href="/download/PaneRelay.dmg">Download Pane Relay for Mac</a> (macOS 14 or later).</p>
       <h2>Three steps on this Mac</h2>
       <ol>
-        <li>Open <strong>PaneRelay.dmg</strong> in Downloads and drag Pane Relay to Applications.</li>
-        <li>Open Pane Relay. It lives in the menu bar and shows a pairing code.</li>
-        <li>Point the iPhone camera at the code. Pane opens and pairs the Mac.</li>
+        <li>Open <strong>PaneRelay.dmg</strong>. It is in Downloads, and in the browser’s downloads list.</li>
+        <li>In the window that opens, drag <strong>Pane Relay</strong> onto <strong>Applications</strong>. Then open Pane Relay from Applications.</li>
+        <li class="by-camera">Pane Relay sits in the menu bar and shows a pairing code. Point the iPhone or iPad camera at it: Pane opens and pairs this Mac.</li>
+        <li class="by-session" hidden>Pane Relay sits in the menu bar and shows a pairing code. Pane 1.5 or later sees it on this screen and pairs by itself.</li>
       </ol>
-      <h3>Controlling this Mac from Pane right now?</h3>
-      <p>The code is on the screen you are holding, so the camera cannot see it. Click <strong>Copy pairing code</strong> in Pane Relay instead. Then leave the session in Pane, open this Mac’s details and tap <strong>Paste code</strong>. Universal Clipboard carries the code to the iPhone when Handoff is on.</p>
-      <p class="note">The first 14 days are free and need no card. After that Pane Relay is $19 a year per Mac. <a href="/relay">What Pane Relay does</a></p>
+      <div class="by-camera">
+        <h3>Controlling this Mac from Pane right now?</h3>
+        <p>The code is on the screen you are holding, so the camera cannot see it. Click <strong>Copy pairing code</strong> in Pane Relay instead. Then leave the session in Pane, open this Mac’s details and tap <strong>Paste code</strong>. Universal Clipboard carries the code to the iPhone when Handoff is on.</p>
+      </div>
+      <div class="by-session" hidden>
+        <h3>Not pairing?</h3>
+        <p>Click <strong>Copy pairing code</strong> in Pane Relay, then paste it in Pane: <strong>Paste the pairing code</strong> under the waiting pill, or <strong>Paste code</strong> in this Mac’s details. Universal Clipboard carries the code to the iPhone or iPad when Handoff is on.</p>
+      </div>
+      <p class="note"><a href="/relay">What Pane Relay does</a></p>
     </div>
     <div id="on-phone" hidden>
       <h1>Pane Relay installs on your Mac.</h1>
@@ -53,6 +60,6 @@
     <p>© 2026 Understudios. Mac, macOS, iPhone, iPad, Face ID and Touch ID are trademarks of Apple Inc.</p>
   </div>
 </footer>
-<script>(()=>{const ua=navigator.userAgent;const phone=/iPhone|iPod|iPad|Android/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);if(!phone){setTimeout(()=>{location.href='/download/PaneRelay.dmg'},600);return}document.getElementById('on-mac').hidden=true;document.getElementById('on-phone').hidden=false;const a=document.getElementById('send');const url='https://pane.video/get?s=share';a.addEventListener('click',async e=>{e.preventDefault();try{if(navigator.share)await navigator.share({title:'Pane Relay for Mac',url});else{await navigator.clipboard.writeText(url);a.textContent='Link copied'}}catch(_){}})})();</script>
+<script>(()=>{const ua=navigator.userAgent;const phone=/iPhone|iPod|iPad|Android/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);const m=/^\/get\/([a-z0-9-]+)\/?$/.exec(location.pathname);const s=m?m[1]:new URLSearchParams(location.search).get('s');const tag=s&&/^[a-z0-9-]{1,32}$/.test(s)?s:'';if(!phone){const dmg='/download/PaneRelay.dmg'+(tag?'?s='+tag:'');document.querySelectorAll('#on-mac a[href^="/download/"]').forEach(a=>{a.href=dmg});if(tag==='session'){document.querySelectorAll('.by-session').forEach(e=>{e.hidden=false});document.querySelectorAll('.by-camera').forEach(e=>{e.hidden=true})}setTimeout(()=>{location.href=dmg},600);return}document.getElementById('on-mac').hidden=true;document.getElementById('on-phone').hidden=false;const a=document.getElementById('send');const url='https://pane.video/get?s=share';a.addEventListener('click',async e=>{e.preventDefault();try{if(navigator.share)await navigator.share({title:'Pane Relay for Mac',url});else{await navigator.clipboard.writeText(url);a.textContent='Link copied'}}catch(_){}})})();</script>
 </body>
 </html>

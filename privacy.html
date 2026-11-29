@@ -34,9 +34,9 @@
 <main class="wrap">
   <article class="doc">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective October 17, 2026, Pane Relay section added November 2026, relay usage events and the Updates section November 16, 2026, website page counts November 19, 2026 · Pane: VNC Remote Desktop</p>
+    <p class="meta">Effective October 17, 2026, Pane Relay section added November 2026, relay usage events and the Updates section November 16, 2026, website page counts November 19, 2026, Ask Pane section November 29, 2026 · Pane: VNC Remote Desktop</p>
 
-    <p class="note">The short version: Pane has no account and no server of its own, unless you choose Pane Relay. Your Macs, settings and passwords stay on your device. The app connects directly to your computers. The only data that leaves your device is anonymous usage analytics, and you can see exactly what that includes below.</p>
+    <p class="note">The short version: Pane has no account. Your Macs, settings and passwords stay on your device, and the app connects directly to your computers. Three things can leave your device: anonymous usage analytics, your session if you choose Pane Relay, and pictures of the Mac’s screen when you use Ask Pane, which asks you first. You can see exactly what each includes below.</p>
 
     <h2>Who we are</h2>
     <p>Pane is made by Understudios (Jan Jiráň), Czech Republic. If you have any question about this policy, write to <a href="mailto:jan.jiran@understudios.org">jan.jiran@understudios.org</a>.</p>
@@ -48,19 +48,29 @@
     <ul>
       <li><strong>Saved Macs and settings.</strong> The names, addresses, ports, Tailscale addresses, MAC addresses for Wake-on-LAN and per-Mac settings (Quality, Displays, Shared clipboard, Lock Mac on disconnect) are stored only on your iPhone or iPad.</li>
       <li><strong>Usernames and passwords.</strong> When <em>Save to Keychain</em> is on, the login for a Mac is stored only in the device Keychain. The password is additionally protected by <strong>Face ID or Touch ID</strong>: Pane can read it only after you authenticate, there is no passcode fallback, and if your Face ID or Touch ID enrolment changes, iOS invalidates the saved password and Pane asks you to sign in again. With <em>Save to Keychain</em> off, the login is kept in memory for that one connection and discarded afterwards. Credentials never leave the device and are never included in analytics.</li>
-      <li><strong>Screen content.</strong> What you see on the remote screen is never stored, with one exception: Pane keeps a last-frame thumbnail of each Mac so you recognise it on the home screen. That thumbnail is kept on the device only, excluded from iCloud backup, and deleted when you forget the Mac. A screenshot you take from the iPad session panel is handed to the iOS share sheet and goes only where you send it.</li>
+      <li><strong>Screen content.</strong> What you see on the remote screen is never stored, with one exception: Pane keeps a last-frame thumbnail of each Mac so you recognise it on the home screen. That thumbnail is kept on the device only, excluded from iCloud backup, and deleted when you forget the Mac. A screenshot you take from the iPad session panel is handed to the iOS share sheet and goes only where you send it. Ask Pane is the one feature that sends screen content off the device (see <a href="#ask">Ask Pane</a>).</li>
       <li><strong>Clipboard.</strong> With <em>Shared clipboard</em> on, text you copy on the iPhone or iPad is sent to the Mac you are connected to, and text copied on the Mac is placed on your device’s clipboard. It travels only inside that VNC session and never to us.</li>
     </ul>
 
     <h2>Direct connections by default</h2>
     <p>Pane connects directly from your device to your Mac using VNC (the protocol behind macOS Screen Sharing), over your local network, a VPN such as Tailscale, or any address you provide. Unless you pair a Mac with Pane Relay (next section), there is no Understudios relay, proxy or cloud service in between, and your session traffic is exchanged only between your device and your Mac.</p>
 
+    <h2 id="ask">Ask Pane (optional)</h2>
+    <p><strong>Ask Pane</strong> carries out a request you type, such as “open Mail and find today’s invoice”, by clicking and typing on the Mac for you. To know what to do it has to look at the Mac’s screen, so it works differently from the rest of Pane. It does nothing until you use it, and the first time it asks for your permission.</p>
+    <ul>
+      <li><strong>What is sent.</strong> While Ask Pane works on a request, and once when you open its field (for the suggestions), Pane sends a picture of the Mac’s screen as it is at that moment, your request, and a short list of the steps taken so far with a one-line note of what was on the screen at each. Everything visible on the Mac’s screen at that moment is in the picture, so close or hide what you do not want included.</li>
+      <li><strong>Where it goes.</strong> To a service run by Understudios on Cloudflare’s network, which passes it on to OpenAI, whose model works out the next click or keystroke. Our service does not store or log the pictures, the requests or the notes. OpenAI handles them under <a href="https://developers.openai.com/api/docs/guides/your-data">its API data policy</a>: it does not use them to train its models, and it keeps logs for abuse monitoring for up to 30 days.</li>
+      <li><strong>What we keep.</strong> A random id that the app creates and keeps in the device Keychain, and with it one number: what Ask Pane has cost this month for that id, so the monthly allowance can be counted. The id names neither you nor your Mac, and it survives reinstalling the app. For each network address, a count of the day’s requests, kept for two days. If a Mac is paired with Pane Relay, the app also shows our service that Mac’s relay access token (or the id of a Pane Relay subscription bought in the app), because Pane Relay includes a larger allowance; it is checked and not stored.</li>
+      <li><strong>Usage events.</strong> For each look at the screen the service reports one anonymous event to PostHog (see Analytics below): how the step ended, which step of the request it was, what it cost and how much of the allowance is left. No id, no request text and no screen content.</li>
+      <li><strong>Stopping.</strong> Ask Pane sends nothing while you are not using it. <em>Stop</em> ends a request at once, and so does touching the screen or leaving the app.</li>
+    </ul>
+
     <h2 id="relay">Pane Relay (optional, paid)</h2>
     <p><a href="/relay">Pane Relay</a> is a separate app for the Mac. When you pair a Mac with it, sessions that cannot reach the Mac directly go through a relay service run by Understudios on Cloudflare’s network (Cloudflare, Inc., servers in the EU and worldwide, chosen by proximity).</p>
     <ul>
       <li><strong>What the relay handles.</strong> The relay forwards the session between your device and your Mac. It does not store the session: no screen content, keystrokes, clipboard or passwords are kept. Inside the relay the VNC stream is handled as it is on your own network, where Screen Sharing encrypts your login and not the screen. Both connections to the relay use TLS.</li>
       <li><strong>What the relay keeps.</strong> For each paired Mac: a random id, hashed access tokens, the names of paired devices (the device name you gave your iPhone or iPad) and when they paired, the trial end date and the status of the license. Cloudflare’s request logs hold IP addresses and timestamps for a limited time, as for any website.</li>
-      <li><strong>Usage events.</strong> The relay reports anonymous usage events to PostHog, the same service the app uses (see Analytics below): a Mac was registered, a device paired, the Mac came online, a session started or ended and roughly how long it ran, and whether a license key was accepted. Each event carries the Mac’s random relay id and nothing else. A download of Pane Relay from pane.video is counted the same way, and so is each page view on this website: the page, the site that linked to it, and whether it was opened on a phone, a tablet or a Mac. The website sets no cookie, and no IP address or identifier is stored with these counts.</li>
+      <li><strong>Usage events.</strong> The relay reports anonymous usage events to PostHog, the same service the app uses (see Analytics below): a Mac was registered, a device paired, the Mac came online, a session started or ended and roughly how long it ran, and whether a license key was accepted. Each event carries the Mac’s random relay id and nothing else. A download of Pane Relay from pane.video is counted the same way, so is each step of its installer script (it started, it opened Pane Relay, or why it stopped), and so is each page view on this website: the page, the site that linked to it, which button in Pane or on this site led there, and whether it was opened on a phone, a tablet or a Mac. The website sets no cookie, and no IP address or identifier is stored with these counts.</li>
       <li><strong>Purchases.</strong> License keys are sold by Polar (Polar Software Inc.), our merchant of record. Polar handles your email address, payment and receipts under its own privacy policy. We receive the license key and its status, not your payment details.</li>
       <li><strong>Deleting.</strong> Unpairing a device in Pane or in Pane Relay removes it from the relay. Removing Pane Relay from the Mac (and its data in Application Support) abandons the host record, which is deleted after a period of inactivity.</li>
     </ul>
@@ -94,7 +104,7 @@
     <ul>
       <li>Hostnames, IP addresses, Tailscale addresses or MAC addresses of your computers</li>
       <li>Usernames or passwords</li>
-      <li>Screen content, keystrokes or clipboard content</li>
+      <li>Screen content, keystrokes or clipboard content. (Ask Pane sends pictures of the screen to be acted on, never to analytics: see <a href="#ask">Ask Pane</a>.)</li>
       <li>The link that opened the app. The SDK’s automatic lifecycle events (“Application Opened” and the like) are turned off, because they would include the launch URL, and a <code>vnc://</code> link can contain a hostname, user name or password. Pane sends a bare “app opened” event instead.</li>
       <li>Your location. Location is never requested for analytics, and PostHog’s GeoIP lookup is disabled for every event.</li>
     </ul>
