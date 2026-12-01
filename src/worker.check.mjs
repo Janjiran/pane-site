@@ -77,6 +77,7 @@ assert.equal((await visit('/download/missing.dmg')).status, 404);
 const INSTALLER = 'PaneRelayInstaller/1 (Macintosh)';
 got = await visit('/i', { ua: 'curl/8.7.1', navigate: false });
 assert.deepEqual([got.status, got.event, got.props.step], [200, 'relay_install', 'started']);
+assert.equal((await visit('/i/tab', { ua: 'curl/8.7.1', navigate: false })).props.step, 'started');
 assert.equal((await visit('/i')).event, undefined); // a browser reading the script
 got = await visit('/i/opened', { ua: INSTALLER, navigate: false });
 assert.deepEqual([got.status, got.event, got.props.step], [204, 'relay_install', 'opened']);

@@ -22,6 +22,8 @@ export default {
     }
     // `/i` is the installer script (`curl -fsSL https://pane.video/i | sh`, which Pane types into Terminal for
     // "Install it on this Mac"); `/i/<step>` is that script saying how far it got.
+    // This route is available only with the installer that supports isolated tab cleanup.
+    if (url.pathname === '/i/tab') return installer(request, env, ctx, url);
     const install = /^\/i(?:\/(already|opened|failed-[a-z]{1,16}))?$/.exec(url.pathname);
     if (install) return installer(request, env, ctx, url, install[1]);
     const match = /^\/download\/([A-Za-z0-9._-]+)$/.exec(url.pathname);

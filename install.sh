@@ -40,7 +40,8 @@ pane_relay_install() {
   young=0
   shell=$PPID
   tty=$(ps -o tty= -p $$ 2>/dev/null | tr -d ' ')
-  if [ "${TERM_PROGRAM:-}" = "Apple_Terminal" ]; then
+  # The tab client exits its own shell after success. Never close its containing window.
+  if [ "${1:-}" != tab ] && [ "${TERM_PROGRAM:-}" = "Apple_Terminal" ]; then
     case "$(ps -o etime= -p "$shell" 2>/dev/null | tr -d ' ')" in 00:*) fresh=1 ;; esac
     case "$(ps -o etime= -p "$(pgrep -x Terminal | head -1)" 2>/dev/null | tr -d ' ')" in 00:*) young=1 ;; esac
   fi
@@ -140,4 +141,4 @@ APPLESCRIPT
   close_window
 }
 
-pane_relay_install
+pane_relay_install "$@"
