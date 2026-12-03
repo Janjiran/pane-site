@@ -122,10 +122,7 @@
       <a class="cta ghost" href="/relay">About Pane Relay</a>
     </div>
 
-    <h2>Tailscale is still a good answer</h2>
-    <p>Tailscale is free for personal use and it works with Pane. It encrypts the whole session between the iPhone and the Mac, and it carries SSH and file sharing too. If you already have it, use it: the steps are in <a href="/screen-sharing-tailscale-iphone-ipad">Mac Screen Sharing over Tailscale</a>. This page is for when it doesn’t fit.</p>
-
-    <h2>Why people look for something else</h2>
+    <h2>Why people want a way without a VPN</h2>
     <ul>
       <li>iOS runs one VPN at a time. Tailscale takes that place, so it gets in the way of a work VPN or any other VPN you need.</li>
       <li>A phone managed by your company may not let you add a VPN at all.</li>
@@ -144,12 +141,12 @@
     <img src="img/ui-popover.webp" width="680" height="1234" loading="lazy" alt="Pane Relay in the Mac’s menu bar: Online, a pairing code to scan, Copy pairing code, and the paired devices" style="display:block;width:260px;height:auto;margin:20px 0">
     <p>If the Mac’s screen is on the iPhone you are holding, the camera can’t see the code. Click Copy pairing code in Pane Relay instead. Then leave the session, open the Mac’s details in Pane and tap Paste code.</p>
     <p>For a second iPhone or an iPad, scan the same code again. At home Pane still connects to the Mac directly. It goes through the relay only when the home address doesn’t answer.</p>
-    <p>On iPhone, Pane Relay also adds Window view, which shows one app window at a time, and Workspace, a list of what is open on every Space. For these, allow Accessibility and Screen Recording in Pane Relay’s menu. Reaching the Mac works without them.</p>
+    <p>On iPhone, Pane Relay also adds Window view, which shows one app window at a time, and Workspace, a list of what is open on every Space. For these, allow Accessibility and Screen Recording in Pane Relay’s menu. Reaching the Mac works without them. Pane Relay also gives you four times as much Ask Pane every month.</p>
 
     <h2 id="privacy">What travels where</h2>
     <p>The Mac and the iPhone both connect out to a relay that we run on Cloudflare’s network. Nothing connects in to your home, so there is no port to open, and it works behind carrier-grade NAT.</p>
     <p>The relay forwards the session and does not store it: no screen content, keystrokes, clipboard or passwords are kept. For each paired Mac it keeps a random id, hashed access tokens, the names of paired devices and when they paired, the trial end date and the license status. Cloudflare’s request logs hold IP addresses and timestamps for a limited time. The <a href="/privacy#relay">privacy policy</a> has the full list.</p>
-    <p class="note">Both legs to the relay use TLS, so nobody on your Wi-Fi or mobile network can read the session. It is not encrypted end to end today: inside the relay the VNC stream is handled as it is on your own network, where Screen Sharing encrypts the login and not the screen. If that matters to you, Tailscale is the stronger choice.</p>
+    <p class="note">Both legs to the relay use TLS, so nobody on your Wi-Fi or mobile network can read the session. It is not encrypted end to end today: inside the relay the VNC stream is handled as it is on your own network, where Screen Sharing encrypts the login and not the screen. If you need that today, use Tailscale, which works with Pane.</p>
 
     <h2 id="limits">Cost and limits</h2>
     <ul>
@@ -160,6 +157,9 @@
       <li>It carries only Pane sessions to that Mac. For SSH or file sharing you still need something like Tailscale.</li>
       <li>It needs macOS 14 or later.</li>
     </ul>
+
+    <h2>If you already use Tailscale</h2>
+    <p>Keep using it. Tailscale is free for personal use and it works with Pane. It encrypts the whole session between the iPhone and the Mac, and it carries SSH and file sharing too. The steps are in <a href="/screen-sharing-tailscale-iphone-ipad">Mac Screen Sharing over Tailscale</a>.</p>
 
     <h2>Other ways without Tailscale</h2>
     <ul>
