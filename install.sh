@@ -83,19 +83,43 @@ APPLESCRIPT
   version=$(sw_vers -productVersion)
   [ "${version%%.*}" -ge 14 ] 2>/dev/null || fail os "it needs macOS 14 or later, and this Mac has $version."
 
-  # Already on this Mac: opening it is all that is left to do.
-  if [ -z "${PANE_RELAY_DEST:-}" ]; then
-    for dir in "/Applications" "$HOME/Applications"; do
-      if [ -d "$dir/$name" ]; then
-        say "Pane Relay is already on this Mac. Opening it."
-        [ -n "${PANE_RELAY_DRY:-}" ] || open "$dir/$name"
-        report already
-        say "It is in the menu bar. Pane pairs when it sees the code."
-        close_window
-        return 0
-      fi
-    done
-  fi
+  # True when version $1 is older than $2: dotted numbers, compared part by part. Anything else is not older.
+  older() {
+    [ -n "$1" ] && [ -n "$2" ] && [ "$1" != "$2" ] || return 1
+    case "$1$2" in *[!0-9.]*) return 1 ;; esac
+    [ "$(printf '%s\n%s\n' "$1" "$2" | sort -t. -k1,1n -k2,2n -k3,3n | head -1)" = "$1" ]
+  }
+
+  # Opens Pane Relay with its pairing code showing: a running one opens its popover when it is opened again
+  # (1.2 on), a fresh launch does so for --show-code. An older Pane Relay ignores both.
+  show() {
+    [ -n "${PANE_RELAY_DRY:-}" ] || open "$1" --args --show-code
+  }
+
+  # Already on this Mac. The newest release is only opened. An older one is replaced below: before 1.2 Pane
+  # Relay did not show its code when opened on a Mac that had a paired device, so pairing one more from Pane
+  # waited for a code that never came. When the site cannot say what the newest is, it is only opened.
+  found=""
+  have=""
+  # The script's own arguments are not needed past this point.
+  if [ -n "${PANE_RELAY_DEST:-}" ]; then set -- "$PANE_RELAY_DEST"; else set -- "/Applications" "$HOME/Applications"; fi
+  for dir in "$@"; do
+    [ -d "$dir/$name" ] || continue
+    have=$(defaults read "$dir/$name/Contents/Info" CFBundleShortVersionString 2>/dev/null || true)
+    latest=${PANE_RELAY_LATEST:-$(curl -fsS -m 8 -A "$agent" "$site/download/latest.json" 2>/dev/null |
+      sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9.]*\)".*/\1/p' | head -1)}
+    if older "$have" "$latest"; then
+      say "Pane Relay $have is on this Mac. Updating it to $latest."
+      found=$dir
+      break
+    fi
+    say "Pane Relay is already on this Mac. Opening it."
+    show "$dir/$name"
+    report already
+    say "It is in the menu bar. Pane pairs when it sees the code."
+    close_window
+    return 0
+  done
 
   tmp=$(mktemp -d "${TMPDIR:-/tmp}/pane-relay.XXXXXX")
   # Leaves nothing behind, and keeps the exit status the installation ended with.
@@ -126,17 +150,24 @@ APPLESCRIPT
   [ "$signed" = "$team" ] || fail signature "it is not signed by the Pane developer."
 
   # Applications, or the user's own Applications folder on an account that may not write there.
-  dest=${PANE_RELAY_DEST:-}
+  dest=${PANE_RELAY_DEST:-$found}
   if [ -z "$dest" ]; then
     dest="/Applications"
     [ -w "$dest" ] || dest="$HOME/Applications"
   fi
   mkdir -p "$dest" || fail copy "$dest could not be created."
+  if [ -n "$found" ]; then
+    # The old one makes way, only now that the new one is here and its signature checked. Its settings, its
+    # pairing and its license live outside the app and stay.
+    [ -n "${PANE_RELAY_DRY:-}" ] || pkill -x PaneRelay 2>/dev/null || true
+    [ -n "${PANE_RELAY_DRY:-}" ] || sleep 1
+    rm -rf "$dest/$name" || fail copy "the old Pane Relay in $dest could not be replaced."
+  fi
   say "Installing it in ${dest}..."
   ditto "$app" "$dest/$name" || fail copy "it could not be copied to $dest."
 
-  [ -n "${PANE_RELAY_DRY:-}" ] || open "$dest/$name"
-  report opened
+  show "$dest/$name"
+  if [ -n "$found" ]; then report updated; else report opened; fi
   say "Pane Relay is open in the menu bar. Pane pairs when it sees the code."
   close_window
 }

@@ -24,7 +24,7 @@ export default {
     // "Install it on this Mac"); `/i/<step>` is that script saying how far it got.
     // This route is available only with the installer that supports isolated tab cleanup.
     if (url.pathname === '/i/tab') return installer(request, env, ctx, url);
-    const install = /^\/i(?:\/(already|opened|failed-[a-z]{1,16}))?$/.exec(url.pathname);
+    const install = /^\/i(?:\/(already|opened|updated|failed-[a-z]{1,16}))?$/.exec(url.pathname);
     if (install) return installer(request, env, ctx, url, install[1]);
     const match = /^\/download\/([A-Za-z0-9._-]+)$/.exec(url.pathname);
     if (!match) return page(request, env, ctx, url);
@@ -48,7 +48,7 @@ export default {
 /**
  * The installer script as plain text, never cached, and its steps as `relay_install` events: `started` when curl
  * fetches the script (a browser reading it is not an installation), then what the script reports: `opened`,
- * `already` (Pane Relay was there, it was only opened) or `failed-<why>`.
+ * `already` (Pane Relay was there, it was only opened), `updated` (an older one was replaced) or `failed-<why>`.
  */
 async function installer(request, env, ctx, url, step) {
   const run = request.method === 'GET' && /^(curl|PaneRelayInstaller)\//.test(request.headers.get('user-agent') ?? '');

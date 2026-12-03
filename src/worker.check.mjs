@@ -81,6 +81,8 @@ assert.equal((await visit('/i/tab', { ua: 'curl/8.7.1', navigate: false })).prop
 assert.equal((await visit('/i')).event, undefined); // a browser reading the script
 got = await visit('/i/opened', { ua: INSTALLER, navigate: false });
 assert.deepEqual([got.status, got.event, got.props.step], [204, 'relay_install', 'opened']);
+got = await visit('/i/updated', { ua: INSTALLER, navigate: false });
+assert.deepEqual([got.status, got.event, got.props.step], [204, 'relay_install', 'updated']);
 got = await visit('/i/failed-signature', { ua: INSTALLER, navigate: false });
 assert.equal(got.props.step, 'failed-signature');
 assert.equal((await visit('/i/anything-else', { ua: INSTALLER, navigate: false })).event, undefined);
