@@ -78,7 +78,7 @@
     <p class="note">Both legs to the relay use TLS, so nobody on your Wi-Fi or mobile network can read the session. It is not encrypted end to end today: inside the relay the VNC stream is handled as it is on your own network, where Screen Sharing encrypts the login and not the screen. If that matters to you, Tailscale is the stronger choice.</p>
 
     <h2>Option 3: a remote desktop vendor’s cloud</h2>
-    <p>Chrome Remote Desktop, TeamViewer, AnyDesk and similar tools need their own app on the Mac and an account. They fit best when you support other people’s computers and can’t set up Screen Sharing and a network for them. Jump Desktop works this way too, and it is a good choice for your own Mac: see <a href="/jump-desktop-alternative">how it compares with Pane</a>.</p>
+    <p>Chrome Remote Desktop, TeamViewer, AnyDesk and similar tools need their own app on the Mac and an account. They fit best when you support other people’s computers and can’t set up Screen Sharing and a network for them. Jump Desktop works this way too: see <a href="/jump-desktop-alternative">how it compares with Pane</a>.</p>
 
     <h2>Option 4: a VPN server on your own router</h2>
     <p>Some routers and NAS boxes include a WireGuard or OpenVPN server. You open one port for the VPN and keep 5900 closed. The iPhone’s VPN app then joins your home network and Pane connects as if you were at home. Use the Mac’s IP address as the Away from home address, because <code>.local</code> names usually don’t resolve over a VPN, and reserve that IP in your router’s DHCP settings. This needs a public IP address, so it doesn’t help behind CGNAT, and it takes the iPhone’s VPN slot.</p>
