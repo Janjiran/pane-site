@@ -97,7 +97,7 @@
       <tr><th>What you see</th><th>What it usually means</th></tr>
       <tr><td><strong>Can’t reach</strong> · <em>didn’t answer on port 5900. It may be asleep, or you’re on a different network.</em></td><td>Screen Sharing is off, the Mac is asleep, on a different network, the name does not resolve, or the Mac’s firewall blocks it. Check System Settings › General › Sharing and System Settings › Network › Firewall, make sure both devices are on the same Wi-Fi, or use <strong>Wake &amp; retry</strong>, <strong>Try remote address</strong> or <strong>Edit address</strong>.</td></tr>
       <tr><td><strong>Sign in needed</strong> · <em>That didn’t work. Check the user name and password.</em></td><td>Use your Mac user name (short name or full name) and login password. If the Mac asks for a VNC password instead, Pane shows a single <strong>VNC password</strong> field and no user name.</td></tr>
-      <tr><td><em>The connection timed out before the screen arrived.</em></td><td>The network is very slow or something in between drops the connection. Try again closer to the router, or over Tailscale check that it is a direct connection (<code>tailscale status</code> on the Mac).</td></tr>
+      <tr><td><em>The connection timed out before the screen arrived.</em></td><td>The network is very slow or something in between drops the connection. Try again closer to the router. Over Tailscale, a relayed connection is slower than a direct one.</td></tr>
       <tr><td><em>The server closed the connection.</em> / <strong>Host closed</strong> in the session banner</td><td>The Mac went to sleep, Screen Sharing was turned off, or another user took over the screen. Tap <strong>Reconnect</strong>.</td></tr>
       <tr><td><strong>Sign-in not supported</strong> · <em>only offers a sign-in Pane can’t do yet (RSA-AES)</em></td><td>Recent macOS versions can offer Screen Sharing only with Apple’s RSA-AES sign-in, which Pane does not implement yet. Open <strong>System Settings › General › Sharing</strong>, tap the ⓘ next to <strong>Screen Sharing</strong>, turn on <strong>VNC viewers may control screen with password</strong>, set a password, and sign in to Pane with that password. RSA-AES support is planned.</td></tr>
       <tr><td><em>The server spoke a VNC dialect Pane doesn’t understand yet.</em></td><td>Usually a non-Mac VNC server with an unsupported security type. Email us the server software and version.</td></tr>
@@ -142,10 +142,13 @@
     <h2 id="guides">Guides</h2>
     <ul>
       <li><a href="/control-mac-from-iphone">Control your Mac from iPhone</a></li>
-      <li><a href="/headless-mac-mini-ipad">Run a headless Mac mini from iPad or iPhone</a></li>
+      <li><a href="/control-mac-from-iphone-without-tailscale">Control your Mac from iPhone without Tailscale or a VPN</a></li>
+      <li><a href="/headless-mac-mini-ipad">Headless Mac mini with an iPad as its screen</a></li>
       <li><a href="/remote-access-mac-without-port-forwarding">Remote desktop to your Mac without port forwarding</a></li>
       <li><a href="/screen-sharing-tailscale-iphone-ipad">Mac Screen Sharing over Tailscale</a></li>
       <li><a href="/wake-mac-from-iphone">Wake a sleeping Mac from iPhone</a></li>
+      <li><a href="/jump-desktop-alternative">Pane as a free Jump Desktop alternative</a></li>
+      <li><a href="/screens-alternative">Pane as a free Screens alternative</a></li>
     </ul>
   </article>
 </main>

@@ -30,7 +30,7 @@
   "description": "Your Mac has a VNC server built in. Turn on Screen Sharing, connect from iPhone with a free VNC app, and reach the Mac safely when you are away.",
   "image": "https://pane.video/img/og.png",
   "datePublished": "2026-11-19",
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-12-03",
   "author": { "@type": "Organization", "name": "Understudios", "url": "https://pane.video/" },
   "publisher": { "@type": "Organization", "name": "Understudios", "url": "https://pane.video/" },
   "mainEntityOfPage": "https://pane.video/control-mac-from-iphone"
@@ -116,7 +116,7 @@
     <p>Your home router blocks connections that start on the internet, so everything above works only at home. Use one of these to connect from elsewhere:</p>
     <ul>
       <li>Tailscale is free for personal use. You install it on the Mac and the iPhone, sign in to the same account on both, and enter the Mac’s Tailscale name under Away from home in Pane. Full steps: <a href="/screen-sharing-tailscale-iphone-ipad">Mac Screen Sharing over Tailscale</a>.</li>
-      <li>Pane Relay is our menu-bar app for the Mac. You pair it by scanning a code with the iPhone camera, with no account. At home Pane still connects to the Mac directly and uses the relay only when the home address doesn’t answer. It costs $19 a year per Mac after a 14-day free trial, and the trial needs no card.</li>
+      <li>Pane Relay is our menu-bar app for the Mac. You pair it by scanning a code with the iPhone camera, with no account. At home Pane still connects to the Mac directly and uses the relay only when the home address doesn’t answer. It costs $19 a year per Mac after a 14-day free trial, and the trial needs no card. Full steps: <a href="/control-mac-from-iphone-without-tailscale">control your Mac without Tailscale or a VPN</a>.</li>
     </ul>
     <p>Don’t forward port 5900 on your router. That puts your Mac’s login in front of anyone scanning the internet, and the screen and keystrokes would travel unencrypted. <a href="/remote-access-mac-without-port-forwarding">Remote desktop without port forwarding</a> compares the safer options. Whichever you pick, the Mac has to be awake, and <a href="/wake-mac-from-iphone">waking it from the iPhone</a> works only on the home network.</p>
 
@@ -125,7 +125,7 @@
     <p class="note">Pane Relay uses TLS between each device and the relay, so other people on the same Wi-Fi can’t read the session. It is not encrypted end to end today: inside the relay the stream is handled as it would be on your own network, though none of it is stored. The <a href="/privacy#relay">privacy policy</a> has the details.</p>
 
     <h2>When a different tool fits better</h2>
-    <p>Pane is built for the Screen Sharing in macOS and assumes you can change settings on the Mac. Chrome Remote Desktop, TeamViewer and AnyDesk each need their own app on the Mac and an account. They suit you better when you help someone else with a computer you can’t set up yourself, or when you also need to reach Windows PCs.</p>
+    <p>Pane is built for the Screen Sharing in macOS and assumes you can change settings on the Mac. Chrome Remote Desktop, TeamViewer and AnyDesk each need their own app on the Mac and an account. They suit you better when you help someone else with a computer you can’t set up yourself, or when you also need to reach Windows PCs. Jump Desktop and Screens are the closest paid apps for your own Mac, with sound and a smoother picture. We compare them with Pane in <a href="/jump-desktop-alternative">Jump Desktop alternative</a> and <a href="/screens-alternative">Screens alternative</a>.</p>
 
     <div class="actions">
       <a class="store" href="https://apps.apple.com/app/id6823900085"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
@@ -134,10 +134,13 @@
 
     <h2>Related guides</h2>
     <ul>
-      <li><a href="/headless-mac-mini-ipad">Run a headless Mac mini from your iPad or iPhone</a></li>
+      <li><a href="/control-mac-from-iphone-without-tailscale">Control your Mac from iPhone without Tailscale or a VPN</a></li>
+      <li><a href="/headless-mac-mini-ipad">Headless Mac mini with an iPad as its screen</a></li>
       <li><a href="/remote-access-mac-without-port-forwarding">Remote desktop to your Mac without port forwarding</a></li>
       <li><a href="/screen-sharing-tailscale-iphone-ipad">Mac Screen Sharing over Tailscale from iPhone and iPad</a></li>
       <li><a href="/wake-mac-from-iphone">Wake a sleeping Mac from iPhone and connect</a></li>
+      <li><a href="/jump-desktop-alternative">A free Jump Desktop alternative for your Mac</a></li>
+      <li><a href="/screens-alternative">A free Screens alternative for iPhone and iPad</a></li>
       <li><a href="/support">Pane support: setup, errors and gestures</a></li>
     </ul>
   </article>

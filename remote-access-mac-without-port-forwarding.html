@@ -30,7 +30,7 @@
   "description": "Reach your Mac’s Screen Sharing over cellular or behind CGNAT without opening ports. Tailscale, Pane Relay, vendor tools and router VPNs compared.",
   "image": "https://pane.video/img/og.png",
   "datePublished": "2026-11-19",
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-12-03",
   "author": { "@type": "Organization", "name": "Understudios", "url": "https://pane.video/" },
   "publisher": { "@type": "Organization", "name": "Understudios", "url": "https://pane.video/" },
   "mainEntityOfPage": "https://pane.video/remote-access-mac-without-port-forwarding"
@@ -73,13 +73,12 @@
     <p>On iPhone, Tailscale takes the VPN slot. iOS runs one VPN at a time, so if you need a work VPN you have to switch between the two. Setup details are in <a href="/screen-sharing-tailscale-iphone-ipad">Mac Screen Sharing over Tailscale</a>.</p>
 
     <h2>Option 2: Pane Relay</h2>
-    <p><a href="/relay">Pane Relay</a> is our menu-bar app for the Mac. It shows a code in the menu bar; scan it with the iPhone camera, and Pane opens, saves the Mac and pairs it. There is no account. On your home network Pane still connects to the Mac directly and goes through the relay only when the home address doesn’t answer.</p>
-    <p>It costs $19 a year per Mac, with unlimited iPhones and iPads, after a 14-day free trial that needs no card. It needs macOS 14 or later and Pane 1.1 or later. It doesn’t use the iPhone’s VPN slot. On iPhone it adds a Window view that shows one app window at a time and a Workspace list of the apps on every Space; for these the Mac asks once for Accessibility and Screen Recording permission. It carries only Pane sessions to that Mac, so for SSH or file sharing you still need something like Tailscale.</p>
-    <p>The relay runs on Cloudflare’s network and forwards the session without storing it: no screen content, keystrokes, clipboard or passwords are kept. For each paired Mac it keeps a random id, hashed access tokens, the names of paired devices and when they paired, the trial end date and the license status. Cloudflare’s request logs hold IP addresses and timestamps for a limited time, and anonymous usage events carry only the Mac’s random id. The <a href="/privacy#relay">privacy policy</a> has the full list.</p>
+    <p><a href="/relay">Pane Relay</a> is our menu-bar app for the Mac. You pair it by scanning a code with the iPhone camera, with no account, and it doesn’t use the iPhone’s VPN slot. It costs $19 a year per Mac after a 14-day free trial that needs no card. It carries only Pane sessions to that Mac, so for SSH or file sharing you still need something like Tailscale.</p>
+    <p>The steps, what the relay keeps and its limits are in <a href="/control-mac-from-iphone-without-tailscale">control your Mac from iPhone without Tailscale or a VPN</a>.</p>
     <p class="note">Both legs to the relay use TLS, so nobody on your Wi-Fi or mobile network can read the session. It is not encrypted end to end today: inside the relay the VNC stream is handled as it is on your own network, where Screen Sharing encrypts the login and not the screen. If that matters to you, Tailscale is the stronger choice.</p>
 
     <h2>Option 3: a remote desktop vendor’s cloud</h2>
-    <p>Chrome Remote Desktop, TeamViewer, AnyDesk and similar tools need their own app on the Mac and an account. They fit best when you support other people’s computers and can’t set up Screen Sharing and a network for them.</p>
+    <p>Chrome Remote Desktop, TeamViewer, AnyDesk and similar tools need their own app on the Mac and an account. They fit best when you support other people’s computers and can’t set up Screen Sharing and a network for them. Jump Desktop works this way too, and it is a good choice for your own Mac: see <a href="/jump-desktop-alternative">how it compares with Pane</a>.</p>
 
     <h2>Option 4: a VPN server on your own router</h2>
     <p>Some routers and NAS boxes include a WireGuard or OpenVPN server. You open one port for the VPN and keep 5900 closed. The iPhone’s VPN app then joins your home network and Pane connects as if you were at home. Use the Mac’s IP address as the Away from home address, because <code>.local</code> names usually don’t resolve over a VPN, and reserve that IP in your router’s DHCP settings. This needs a public IP address, so it doesn’t help behind CGNAT, and it takes the iPhone’s VPN slot.</p>
@@ -106,9 +105,12 @@
     <h2>Related guides</h2>
     <ul>
       <li><a href="/control-mac-from-iphone">How to control your Mac from iPhone</a></li>
-      <li><a href="/headless-mac-mini-ipad">Run a headless Mac mini from your iPad or iPhone</a></li>
+      <li><a href="/control-mac-from-iphone-without-tailscale">Control your Mac from iPhone without Tailscale or a VPN</a></li>
+      <li><a href="/headless-mac-mini-ipad">Headless Mac mini with an iPad as its screen</a></li>
       <li><a href="/screen-sharing-tailscale-iphone-ipad">Mac Screen Sharing over Tailscale from iPhone and iPad</a></li>
       <li><a href="/wake-mac-from-iphone">Wake a sleeping Mac from iPhone and connect</a></li>
+      <li><a href="/jump-desktop-alternative">A free Jump Desktop alternative for your Mac</a></li>
+      <li><a href="/screens-alternative">A free Screens alternative for iPhone and iPad</a></li>
       <li><a href="/support">Pane support: setup, errors and gestures</a></li>
     </ul>
   </article>
