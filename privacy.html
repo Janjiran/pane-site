@@ -93,7 +93,7 @@
       <li>The App Store rating prompt was requested</li>
       <li>Feature used (for example a modifier key, display switched, Quality changed, Shared clipboard, Wake-on-LAN, hardware keyboard)</li>
     </ul>
-    <p id="ads">If you installed Pane after tapping an ad in the App Store, Apple tells us which ad campaign and search term it was. We store that with your anonymous analytics id to learn which ads work. It does not identify you.</p>
+    <p id="ads">From version 1.7.0, a new install asks Apple once whether an ad in the App Store led to it. The question goes through Pane’s server, which passes it on to Apple and stores nothing. If you tapped or saw an ad before you installed Pane, Apple tells us which ad campaign and search term it was. We store that with your anonymous analytics id to learn which ads work. It does not identify you, it uses no advertising identifier, and nothing is asked while analytics is off.</p>
     <p>Every event also carries these properties, added automatically by the PostHog SDK (<code>posthog-react-native</code>):</p>
     <ul>
       <li>App name, bundle identifier, version and build number</li>
