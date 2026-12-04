@@ -8,16 +8,17 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+<meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=1fae7344">
+<link rel="stylesheet" href="/style.css?v=e5964fb0">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/img/mark.png" width="26" height="26" alt="">Pane</a>
-    <nav><a href="/relay">Relay</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a class="cta" href="https://apps.apple.com/app/id6823900085">App Store</a></nav>
+    <a class="brand" href="/"><img src="/img/mark-3d.webp" width="30" height="30" alt="">Pane</a>
+    <nav><a href="/relay">Pane Relay</a><a href="/support#guides">Guides</a><a href="/support">Support</a><a class="get" href="https://apps.apple.com/app/id6823900085">Get the app</a></nav>
   </div>
 </header>
 
@@ -55,9 +56,15 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/img/mark.png" width="26" height="26" alt="">Pane</a>
-    <nav><a href="/">Pane for iPhone and iPad</a><a href="/relay">Pane Relay</a><a href="/support">Support</a><a href="/support#guides">Guides</a><a href="/privacy">Privacy policy</a><a href="mailto:jan.jiran@understudios.org">jan.jiran@understudios.org</a></nav>
-    <p>© 2026 Understudios. Mac, macOS, iPhone, iPad, Face ID and Touch ID are trademarks of Apple Inc.</p>
+    <div class="about">
+      <a class="brand" href="/"><img src="/img/mark-3d.webp" width="30" height="30" alt="">Pane</a>
+      <p>© 2026 Understudios. Mac, macOS, iPhone, iPad, Face ID and Touch ID are trademarks of Apple Inc.</p>
+    </div>
+    <nav>
+      <div><b>Product</b><a href="/">Pane for iPhone and iPad</a><a href="/relay">Pane Relay</a><a href="https://apps.apple.com/app/id6823900085">App Store</a></div>
+      <div><b>Guides</b><a href="/control-mac-from-iphone">Control a Mac from iPhone</a><a href="/headless-mac-mini-ipad">Headless Mac mini and iPad</a><a href="/wake-mac-from-iphone">Wake a Mac from iPhone</a><a href="/support#guides">All guides</a></div>
+      <div><b>Help</b><a href="/support">Support</a><a href="/privacy">Privacy policy</a><a href="mailto:jan.jiran@understudios.org">Contact</a></div>
+    </nav>
   </div>
 </footer>
 <script>(()=>{const ua=navigator.userAgent;const phone=/iPhone|iPod|iPad|Android/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);const m=/^\/get\/([a-z0-9-]+)\/?$/.exec(location.pathname);const s=m?m[1]:new URLSearchParams(location.search).get('s');const tag=s&&/^[a-z0-9-]{1,32}$/.test(s)?s:'';if(!phone){const dmg='/download/PaneRelay.dmg'+(tag?'?s='+tag:'');document.querySelectorAll('#on-mac a[href^="/download/"]').forEach(a=>{a.href=dmg});if(tag==='session'){document.querySelectorAll('.by-session').forEach(e=>{e.hidden=false});document.querySelectorAll('.by-camera').forEach(e=>{e.hidden=true})}setTimeout(()=>{location.href=dmg},600);return}document.getElementById('on-mac').hidden=true;document.getElementById('on-phone').hidden=false;const a=document.getElementById('send');const url='https://pane.video/get?s=share';a.addEventListener('click',async e=>{e.preventDefault();try{if(navigator.share)await navigator.share({title:'Pane Relay for Mac',url});else{await navigator.clipboard.writeText(url);a.textContent='Link copied'}}catch(_){}})})();</script>
