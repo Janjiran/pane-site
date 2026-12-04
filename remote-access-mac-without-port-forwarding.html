@@ -74,7 +74,7 @@
     <p>On iPhone, Tailscale takes the VPN slot. iOS runs one VPN at a time, so if you need a work VPN you have to switch between the two. Setup details are in <a href="/screen-sharing-tailscale-iphone-ipad">Mac Screen Sharing over Tailscale</a>.</p>
 
     <h2>Option 2: Pane Relay</h2>
-    <p><a href="/relay">Pane Relay</a> is our menu-bar app for the Mac. You pair it by scanning a code with the iPhone camera, with no account, and it doesn’t use the iPhone’s VPN slot. It costs $19 a year per Mac after a 14-day free trial that needs no card. It carries only Pane sessions to that Mac, so for SSH or file sharing you still need something like Tailscale.</p>
+    <p><a href="/relay">Pane Relay</a> is our menu-bar app for the Mac. You pair it by scanning a code with the iPhone camera, with no account, and it doesn’t use the iPhone’s VPN slot. It comes with Pane Pro in the iPhone or iPad app, for one Mac, or costs $19 a year per Mac on its own after a 14-day free trial, which needs no card. It carries only Pane sessions to that Mac, so for SSH or file sharing you still need something like Tailscale.</p>
     <p>The steps, what the relay keeps and its limits are in <a href="/control-mac-from-iphone-without-tailscale">control your Mac from iPhone without Tailscale or a VPN</a>.</p>
     <p class="note">Both legs to the relay use TLS, so nobody on your Wi-Fi or mobile network can read the session. It is not encrypted end to end today: inside the relay the VNC stream is handled as it is on your own network, where Screen Sharing encrypts the login and not the screen. If that matters to you, Tailscale is the stronger choice.</p>
 
@@ -88,7 +88,7 @@
     <table>
       <tr><th>Option</th><th>What it takes</th><th>Good fit when</th></tr>
       <tr><td>Tailscale</td><td>Free for personal use. App on both devices, a Tailscale account, the iPhone’s VPN slot.</td><td>You want SSH or files too, or you already use it.</td></tr>
-      <tr><td>Pane Relay</td><td>$19 a year per Mac after a 14-day trial. Menu-bar app on the Mac, no account.</td><td>You only need screen sharing, or the VPN slot is taken.</td></tr>
+      <tr><td>Pane Relay</td><td>In Pane Pro for one Mac, or $19 a year per Mac after a 14-day trial. Menu-bar app on the Mac, no account.</td><td>You only need screen sharing, or the VPN slot is taken.</td></tr>
       <tr><td>Vendor cloud</td><td>The vendor’s app on the Mac and an account.</td><td>You help other people with their computers.</td></tr>
       <tr><td>VPN on your router</td><td>A router with a VPN server, a public IP address, the VPN slot.</td><td>You want no third party in the path.</td></tr>
       <tr><td>Forward port 5900</td><td>A public IP address.</td><td>Don’t: it exposes an unencrypted screen.</td></tr>

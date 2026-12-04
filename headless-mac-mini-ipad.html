@@ -71,7 +71,7 @@
       "name": "Is there sound?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Pane does not carry the Mac’s sound. Jump Desktop does, and so does Screens 5 on an Apple silicon Mac."
+        "text": "With Pane Pro, yes, on an Apple silicon Mac with macOS 14 or later, at home or over a VPN. Without it, Pane does not carry the Mac’s sound. Jump Desktop does, and so does Screens 5 on an Apple silicon Mac."
       }
     },
     {
@@ -152,7 +152,7 @@
     <p>Your router blocks connections that start on the internet. Use one of these instead of forwarding a port:</p>
     <ul>
       <li>Tailscale, free for personal use, on the mini and on the iPad or iPhone, signed in to the same account. Put the mini’s Tailscale name under Away from home in Pane, and turn off key expiry for the mini in the Tailscale admin console, or it drops off your network when its key expires (after 180 days by default). Full steps: <a href="/screen-sharing-tailscale-iphone-ipad">Mac Screen Sharing over Tailscale</a>.</li>
-      <li><a href="/relay">Pane Relay</a>, a menu-bar app for the mini, $19 a year after a 14-day free trial. You normally pair it by scanning a code in the Mac’s menu bar, which is awkward when the only view of that menu bar is on your iPhone. Copy the code instead: with Shared clipboard on, open Pane Relay’s menu during a Pane session, click Copy pairing code, and paste it under Pane Relay on the Mac’s Edit screen in Pane. Full steps: <a href="/control-mac-from-iphone-without-tailscale">control your Mac without Tailscale or a VPN</a>.</li>
+      <li><a href="/relay">Pane Relay</a>, a menu-bar app for the mini. It comes with Pane Pro for one Mac, or costs $19 a year on its own after a 14-day free trial. You normally pair it by scanning a code in the Mac’s menu bar, which is awkward when the only view of that menu bar is on your iPhone. Copy the code instead: with Shared clipboard on, open Pane Relay’s menu during a Pane session, click Copy pairing code, and paste it under Pane Relay on the Mac’s Edit screen in Pane. Full steps: <a href="/control-mac-from-iphone-without-tailscale">control your Mac without Tailscale or a VPN</a>.</li>
     </ul>
     <p><a href="/remote-access-mac-without-port-forwarding">Remote desktop without port forwarding</a> compares these with the other options.</p>
 
@@ -161,12 +161,12 @@
     <p>The picture is your trackpad: one finger moves the Mac’s pointer, a tap clicks and two fingers scroll. Switch the dock to Touch to tap things directly instead. A trackpad or mouse connected to the iPad is not passed through to the Mac as a real mouse yet, so the screen is where you point.</p>
     <p>A hardware keyboard works, including a Magic Keyboard. The keyboard button at the right of the dock decides whether keys go to the Mac or stay on the iPad. Most Mac shortcuts go straight through. iPadOS keeps a few for itself, including ⌘H, ⌘Tab and ⌘Space, so send those with the modifier keys in the dock.</p>
     <p>Pane shows a session panel beside the Mac’s screen with latency, frame rate, bandwidth, the current display and Quality. If the session feels slow, check latency there and set Quality to Fast. Tap 1/2 at the top to step to the next display, then to all of them side by side. Pane can also share the iPad’s screen with another app in Split View or Stage Manager, so your notes can sit next to the Mac.</p>
-    <p>What feels fine and what does not: on home Wi-Fi, text, code, Finder and settings are comfortable. Video playing on the Mac looks choppy, and there is no sound from the Mac. Everything is slower from outside your home.</p>
+    <p>What feels fine and what does not: on home Wi-Fi, text, code, Finder and settings are comfortable. In the standard picture, video playing on the Mac looks choppy and there is no sound. Pane Pro’s High Performance fixes both on an Apple silicon mini with macOS 14 or later. Everything is slower from outside your home.</p>
     <p>Under Settings for this Mac, turn on Lock Mac on disconnect so the mini locks when you end a session. The Window view and Workspace list that Pane Relay adds work only on iPhone for now. On iPad you get the full desktop.</p>
 
     <h2 id="jump">Pane or Jump Desktop for this?</h2>
-    <p>Start with Pane. It is free, there is no account, and nothing has to be installed on the mini: Screen Sharing is all it needs. That covers what most people do on a headless mini, which is code, Finder, settings and checking on a long job. Ask Pane can also do a task on the mini for you while you watch, and a set amount of it is free every month.</p>
-    <p>Many videos about this setup use Jump Desktop. It costs $14.99 before you can try it on an iPad, and it needs its Connect app on the mini and an account. If you need the Mac’s sound, smooth video or a picture that takes the shape of the iPad with no dummy plug today, Jump Desktop does those well. Screens 5 does much of the same on an Apple silicon Mac, as a subscription. We compare both in <a href="/jump-desktop-alternative">Pane as a Jump Desktop alternative</a> and <a href="/screens-alternative">Pane as a Screens alternative</a>.</p>
+    <p>Start with Pane. It is free at home, there is no account, and nothing has to be installed on the mini: Screen Sharing is all it needs. That covers what most people do on a headless mini, which is code, Finder, settings and checking on a long job. Ask Pane can also do a task on the mini for you while you watch, and a set amount of it is free every month.</p>
+    <p>Many videos about this setup use Jump Desktop. It costs $14.99 before you can try it on an iPad, and it needs its Connect app on the mini and an account. Pane Pro adds High Performance, with smooth video and the Mac’s sound, and can make a display the size of the iPad. High Performance needs an Apple silicon mini with macOS 14 or later. Jump Desktop does sound and smooth video on Intel Macs too. Screens 5 does much of the same on an Apple silicon Mac, as a subscription. We compare both in <a href="/jump-desktop-alternative">Pane as a Jump Desktop alternative</a> and <a href="/screens-alternative">Pane as a Screens alternative</a>.</p>
 
     <h2 id="questions">Questions</h2>
     <h3>Can I set up a new Mac mini with no monitor at all?</h3>
@@ -176,7 +176,7 @@
     <h3>Is there lag?</h3>
     <p>On home Wi-Fi, text, code and Finder feel fine. Video playing on the Mac looks choppy. From outside your home everything is slower.</p>
     <h3>Is there sound?</h3>
-    <p>No. Pane does not carry the Mac’s sound. Jump Desktop does, and so does Screens 5 on an Apple silicon Mac.</p>
+    <p>With Pane Pro, yes, on an Apple silicon Mac with macOS 14 or later, at home or over a VPN. Without it, Pane does not carry the Mac’s sound. Jump Desktop does, and so does Screens 5 on an Apple silicon Mac.</p>
     <h3>Can the iPad be a second display instead?</h3>
     <p>That is Sidecar, which is part of macOS. It adds the iPad as a second display to a Mac you are already sitting at, and you start it from the Mac. It cannot be the only screen of a Mac mini.</p>
 
