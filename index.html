@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=1063962b">
+<link rel="stylesheet" href="style.css?v=be6931c0">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pane.video/#org","name":"Understudios","url":"https://pane.video/","logo":"https://pane.video/icon-512.png"},{"@type":"WebSite","name":"Pane","url":"https://pane.video/","publisher":{"@id":"https://pane.video/#org"}},{"@type":"MobileApplication","name":"Pane: VNC Remote Desktop","alternateName":"Pane","operatingSystem":"iOS, iPadOS","applicationCategory":"UtilitiesApplication","url":"https://pane.video/","downloadUrl":"https://apps.apple.com/app/id6823900085","image":"https://pane.video/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://pane.video/#org"}}]}</script>
 </head>
 <body>
@@ -50,12 +50,37 @@
     <div class="hero-art"><img data-live="logo" class="shot" src="img/logo-live-3.webp" width="2000" height="1732" fetchpriority="high" alt="The Pane mark as four black glass tiles, each catching a white highlight and a blue and magenta glow"></div>
   </section>
 
-  <section class="wrap sec show" aria-labelledby="show-h">
-    <div class="over">
-      <h2 class="h2" id="show-h">Your Mac’s screen, live.</h2>
-      <p class="lede">Touch it directly, or use the screen as a trackpad.</p>
+  <section class="show" aria-labelledby="show-h">
+    <div class="wrap pin">
+      <div class="over">
+        <h2 class="h2" id="show-h">Your Mac’s screen, live.</h2>
+        <p class="lede">Touch it directly, or use the screen as a trackpad.</p>
+      </div>
+      <div class="stage" data-step="-1">
+        <div class="art" role="img" aria-label="The same Mac desktop, a Finder window open, on an iPad with Pane’s row of Mac keys along the bottom and on an iPhone held sideways">
+          <div class="pad">
+            <div class="scr">
+              <div class="zoomer"><div class="desks"><img src="img/pad-desk-1.webp" width="1600" height="1117" alt="" loading="lazy"><img src="img/pad-desk-2.webp" width="1600" height="1117" alt="" loading="lazy"></div></div>
+              <div class="fx fx-pinch" aria-hidden="true"><i></i><i></i></div>
+              <div class="fx fx-clip" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="3"/><rect x="9" y="2.5" width="6" height="4" rx="1.5"/></svg>Pasted from iPad</div>
+              <div class="fx fx-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><b>Studio mini is locked</b></div>
+              <div class="fx fx-wake" aria-hidden="true"><i></i><b>Waking Studio mini</b></div>
+              <img class="ctl" src="img/pad-controls.webp" width="1600" height="1117" alt="" loading="lazy">
+              <div class="fx fx-vpn" aria-hidden="true"><i></i>Tailscale</div>
+            </div>
+          </div>
+          <img class="ph" src="img/phone-wide.webp" width="1420" height="809" alt="" loading="lazy">
+        </div>
+        <ul class="wheel">
+          <li>Pinch to zoom, two fingers to pan</li>
+          <li>Switch between the Mac’s displays</li>
+          <li>Shared clipboard</li>
+          <li>Lock the Mac when you leave</li>
+          <li>Wake a sleeping Mac</li>
+          <li>Works over Tailscale or any VPN</li>
+        </ul>
+      </div>
     </div>
-    <img class="shot" src="img/devices-2.webp" width="2600" height="1540" loading="lazy" alt="The same Mac desktop, a Finder window open, on an iPad with Pane’s row of Mac keys along the bottom and on an iPhone held sideways">
   </section>
 
   <section class="wrap sec keys" aria-labelledby="keys-h">
@@ -64,10 +89,15 @@
       <p class="lede">Tap a key to hold it. Tap twice to lock it.</p>
     </div>
     <img data-live="keys" class="shot wide" src="img/keys-live.webp" width="2000" height="1000" loading="lazy" alt="Four keys: Command, held, then Option, Control and Shift">
+    <div class="rows c3 over">
+      <div class="row"><h3 class="t">Hold ⌘ and type, and shortcuts work</h3></div>
+      <div class="row"><h3 class="t">esc, arrows and F1 to F12</h3></div>
+      <div class="row"><h3 class="t">A hardware keyboard goes to the Mac too</h3></div>
+    </div>
   </section>
 
   <section class="wrap sec duo rev" aria-labelledby="macs-h">
-    <div class="pic"><img class="shot" src="img/phones-2.webp" width="1500" height="1560" loading="lazy" alt="Two iPhones: Pane’s home screen with Studio mini ready to resume, and a session with the Mac’s keys above the keyboard"></div>
+    <div class="pic"><div class="phones" data-par role="img" aria-label="Two iPhones: Pane’s home screen with Studio mini ready to resume, and a session with the Mac’s keys above the keyboard"><img class="pa" src="img/phone-home.webp" width="820" height="1483" loading="lazy" alt=""><img class="pb" src="img/phone-keys.webp" width="820" height="1483" loading="lazy" alt=""></div></div>
     <div class="copy over">
       <h2 class="h2" id="macs-h">Finds your Macs. Remembers the login.</h2>
       <div class="rows">
@@ -80,13 +110,13 @@
 
   <section class="wrap sec" aria-labelledby="also-h">
     <h2 class="h2" id="also-h">Also in Pane</h2>
-    <div class="rows c3">
-      <div class="row"><h3 class="t">Switch between the Mac’s displays</h3></div>
-      <div class="row"><h3 class="t">Shared clipboard</h3></div>
-      <div class="row"><h3 class="t">Wake a sleeping Mac</h3></div>
-      <div class="row"><h3 class="t">Lock the Mac when you leave</h3></div>
-      <div class="row"><h3 class="t">Pinch to zoom, two fingers to pan</h3></div>
-      <div class="row"><h3 class="t">Works over Tailscale or any VPN</h3></div>
+    <div class="bento">
+      <div class="cell b-pinch"><img src="img/bento-pinch.webp" width="1400" height="800" loading="lazy" alt=""><h3 class="t">Pinch to zoom, two fingers to pan</h3></div>
+      <div class="cell b-displays"><img src="img/bento-displays.webp" width="1400" height="1120" loading="lazy" alt=""><h3 class="t">Switch between the Mac’s displays</h3></div>
+      <div class="cell b-clip"><img src="img/bento-clip.webp" width="1000" height="800" loading="lazy" alt=""><h3 class="t">Shared clipboard</h3></div>
+      <div class="cell b-lock"><img src="img/bento-lock.webp" width="1000" height="800" loading="lazy" alt=""><h3 class="t">Lock the Mac when you leave</h3></div>
+      <div class="cell b-wake"><img src="img/bento-wake.webp" width="1000" height="800" loading="lazy" alt=""><h3 class="t">Wake a sleeping Mac</h3></div>
+      <div class="cell b-globe"><img src="img/bento-globe.webp" width="1000" height="800" loading="lazy" alt=""><h3 class="t">Works over Tailscale or any VPN</h3></div>
     </div>
   </section>
 
@@ -121,6 +151,28 @@
     </nav>
   </div>
 </footer>
+<script>(()=>{
+/* Small motion that follows the page. With reduced motion none of it runs: the pictures stand still and the feature list is a plain list. */
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const draws=[];
+/* [data-par]: --q runs from -.5 to .5 as the picture crosses the window, for a little parallax */
+for(const el of document.querySelectorAll('[data-par]'))draws.push(()=>{const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;el.style.setProperty('--q',Math.max(-.5,Math.min(.5,(r.top+r.height/2)/innerHeight-.5)).toFixed(3))});
+/* The session picture: while the section is pinned, the feature list turns like a wheel with the page and the iPad shows the feature in the middle. */
+const sec=document.querySelector('.show');
+if(sec&&window.CSS&&CSS.supports('container-type','size')){
+  const pin=sec.querySelector('.pin'),stage=sec.querySelector('.stage'),art=sec.querySelector('.art'),items=[...sec.querySelectorAll('.wheel li')],n=items.length;
+  sec.classList.add('pinned');
+  let step=-2;
+  draws.push(()=>{
+    const r=sec.getBoundingClientRect(),travel=Math.max(1,r.height-pin.offsetHeight),p=Math.min(1,Math.max(0,(68-r.top)/travel)),pos=Math.min(n-1,Math.max(0,p*n-.5));
+    items.forEach((li,i)=>{const d=i-pos;li.style.setProperty('--d',d.toFixed(3));li.style.setProperty('--a',Math.abs(d).toFixed(3))});
+    art.style.setProperty('--p',p.toFixed(3));
+    const s=Math.round(pos);if(s!==step){step=s;stage.dataset.step=s}
+  });
+}
+let raf=0;const draw=()=>{raf=0;for(const d of draws)d()},ask=()=>{raf||(raf=requestAnimationFrame(draw))};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
+})()</script>
 <script type="module">if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const go=()=>(window.requestIdleCallback||setTimeout)(()=>import('/js/pane3d.js?v=1a81087c'));document.readyState==='complete'?go():addEventListener('load',go)}</script>
 </body>
 </html>

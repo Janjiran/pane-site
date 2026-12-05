@@ -81,11 +81,84 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
 .hero-art{flex:1 1 460px;min-width:0}
 .hero-art .shot{width:142%;max-width:none;margin:-6% -30% -14% -12%}
 .keys .shot{max-width:1120px;margin-top:-3%;margin-bottom:-9%}
+.keys .rows{margin-top:0}
 .keys .lede,.show .lede{margin-top:18px}
-.show .shot{width:calc(100% + 56px);max-width:none;margin:28px -28px 0}
+/* ---- the session picture: an iPad and an iPhone built from layers, so the screen can change ---- */
+.show{margin-top:clamp(72px,9vw,130px)}
+.stage{position:relative;margin-top:28px}
+.art{position:relative;aspect-ratio:2600/1540;container-type:size;margin:0 -28px}
+.art::before{content:"";position:absolute;left:0;top:0;width:168.8cqh;height:100cqh;pointer-events:none;
+  background:radial-gradient(circle 48.7cqh at 113.6cqh 39cqh,rgba(150,92,240,.5),transparent),radial-gradient(circle 42.2cqh at 45.5cqh 58.4cqh,rgba(69,161,168,.42),transparent),radial-gradient(circle 35.7cqh at 110.4cqh 68.2cqh,rgba(221,95,184,.3),transparent);
+  -webkit-mask-image:radial-gradient(ellipse 84.4cqh 50cqh at 84.4cqh 50cqh,#000 45%,transparent 96%);mask-image:radial-gradient(ellipse 84.4cqh 50cqh at 84.4cqh 50cqh,#000 45%,transparent 96%)}
+.pad{position:absolute;left:4.55cqh;top:5.84cqh;width:109.1cqh;height:77.4cqh;padding:1.96cqh;border-radius:5.2cqh;background:#0b0c10;box-shadow:inset 0 0 0 max(1px,.13cqh) #4b4e5c,inset 0 0 0 max(2px,.32cqh) #17181d}
+.scr{position:relative;width:100%;height:100%;overflow:hidden;border-radius:3.26cqh;background:#101220;font-size:1.75cqh;isolation:isolate}
+.zoomer,.desks,.ctl,.fx-lock,.fx-wake{position:absolute;left:0;top:0;height:100%}
+.zoomer{width:100%;transform-origin:38% 44%;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.desks{width:200%;display:flex;transition:transform .8s cubic-bezier(.5,0,.15,1)}
+.desks img{display:block;width:50%;height:100%;max-width:none}
+.ctl{width:100%;max-width:none;transition:opacity .4s}
+.ph{position:absolute;left:79.9cqh;top:50cqh;width:92.2cqh;max-width:none;height:auto;transform:translateY(calc((.5 - var(--p,.5))*7cqh))}
+.fx{opacity:0;transition:opacity .45s,transform .45s;pointer-events:none}
+.fx-pinch i{position:absolute;left:38%;top:44%;width:4.2cqh;height:4.2cqh;margin:-2.1cqh;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 .22cqh rgba(255,255,255,.9),0 .6cqh 1.6cqh rgba(0,0,0,.35)}
+.fx-clip{position:absolute;left:50%;top:6.2%;display:flex;align-items:center;gap:.6em;padding:.62em 1.1em .62em .9em;border-radius:99px;background:rgba(18,19,26,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 1cqh 3cqh rgba(0,0,0,.35);color:#fff;font-weight:500;white-space:nowrap;transform:translate(-50%,-140%)}
+.fx svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fx-lock,.fx-wake{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1em;color:#fff}
+.fx-lock{background:rgba(14,15,32,.5);-webkit-backdrop-filter:blur(2.4cqh) saturate(1.2);backdrop-filter:blur(2.4cqh) saturate(1.2)}
+.fx-lock svg{width:3.4em;height:3.4em;stroke-width:1.4}
+.fx-lock b,.fx-wake b{font-size:1.5em;font-weight:500;letter-spacing:-.01em}
+.fx-wake{background:#04050a}
+.fx-wake i{width:2.6em;height:2.6em;border-radius:50%;border:.22em solid rgba(255,255,255,.2);border-top-color:#fff}
+.fx-vpn{position:absolute;left:23%;top:8.25%;height:4.75%;display:flex;align-items:center;gap:.5em;padding:0 1em 0 .8em;border-radius:99px;background:rgba(18,19,26,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;font-size:.86em;font-weight:500;transform:translateX(-1.2em)}
+.fx-vpn i{width:.55em;height:.55em;border-radius:50%;background:#7c9cff}
+.stage[data-step="0"] .zoomer{animation:pinch 5.2s cubic-bezier(.45,0,.3,1) infinite}
+.stage[data-step="0"] .fx-pinch{opacity:1}
+.stage[data-step="0"] .fx-pinch i{animation:finger-a 5.2s cubic-bezier(.45,0,.3,1) infinite}
+.stage[data-step="0"] .fx-pinch i+i{animation-name:finger-b}
+.stage[data-step="1"] .desks{transform:translateX(-50%)}
+.stage[data-step="2"] .fx-clip{animation:toast 4.2s cubic-bezier(.3,.7,.2,1) infinite}
+.stage[data-step="3"] .fx-lock,.stage[data-step="5"] .fx-vpn{opacity:1;transform:none}
+.stage[data-step="3"] .ctl,.stage[data-step="4"] .ctl{opacity:0}
+.stage[data-step="4"] .fx-wake{animation:wake 6s ease-in-out infinite}
+.stage[data-step="4"] .fx-wake i{animation:spin 1s linear infinite}
+@keyframes pinch{0%,10%{transform:none}38%,52%{transform:scale(1.75)}70%,80%{transform:scale(1.75) translateX(-9%)}100%{transform:none}}
+@keyframes finger-a{0%,10%{transform:translate(-3cqh,2.2cqh);opacity:0}16%{transform:translate(-3cqh,2.2cqh);opacity:1}38%,52%{transform:translate(-11cqh,8cqh);opacity:1}70%,80%{transform:translate(-19cqh,8cqh);opacity:1}88%,100%{transform:translate(-19cqh,8cqh);opacity:0}}
+@keyframes finger-b{0%,10%{transform:translate(3cqh,-2.2cqh);opacity:0}16%{transform:translate(3cqh,-2.2cqh);opacity:1}38%,52%{transform:translate(11cqh,-8cqh);opacity:1}70%,80%{transform:translate(3cqh,-8cqh);opacity:1}88%,100%{transform:translate(3cqh,-8cqh);opacity:0}}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-140%)}14%,78%{opacity:1;transform:translate(-50%,0)}92%,100%{opacity:0;transform:translate(-50%,-140%)}}
+@keyframes wake{0%,34%{opacity:1}52%,86%{opacity:0}100%{opacity:1}}
+@keyframes spin{to{transform:rotate(1turn)}}
+/* the feature list: plain rows without the script, a wheel that turns with the page once the section is pinned */
+.wheel{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:0 40px;margin:36px 0 0;padding:0;list-style:none}
+.wheel li{padding:22px 0;border-top:1px solid var(--line);font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.pinned.show{height:calc(100vh + 190vh);height:calc(100svh - 68px + 190vh)}
+.pinned .pin{position:sticky;top:68px;display:flex;flex-direction:column;justify-content:center;height:calc(100vh - 68px);height:calc(100svh - 68px);padding-top:24px;padding-bottom:24px}
+.pinned .stage{flex:1 1 0;min-height:0;max-height:calc((min(100vw,1240px) - 56px)/1.6883);container-type:size}
+.pinned .stage{--ox:max(0px,calc((100cqw - 168.8cqh)/2))}
+.pinned .art{position:absolute;inset:0;margin:0;aspect-ratio:auto;container-type:normal;transform:translateX(var(--ox))}
+.pinned .wheel{position:absolute;display:block;left:calc(119cqh + var(--ox));right:0;top:5.84cqh;height:50cqh;margin:0;overflow:hidden;--row:2.9em;font-size:clamp(17px,3.3cqh,25px);
+  -webkit-mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent)}
+.pinned .wheel::before{content:"";position:absolute;left:0;top:50%;width:2px;height:1.5em;margin-top:-.75em;border-radius:2px;background:var(--ink)}
+.pinned .wheel li{position:absolute;left:0;right:0;top:50%;height:var(--row);margin-top:calc(var(--row)/-2);display:flex;align-items:center;padding:0 0 0 1em;border:0;font-size:inherit;line-height:1.22;
+  transform-origin:0 50%;transform:translateY(calc(var(--d,0)*var(--row))) scale(calc(1 - var(--a,0)*.06));opacity:max(0,calc(1 - var(--a,0)*.45))}
+/* the "Also in Pane" grid: cells of different sizes, each a 3D object over its name */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(210px,21vw,264px);gap:14px;margin-top:40px}
+.cell{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#0d0d11,#060608);box-shadow:inset 0 0 0 1px var(--line)}
+.cell img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 58px);max-width:none;padding:22px 22px 0;object-fit:contain;pointer-events:none}
+.cell .t{position:relative;text-wrap:balance}
+.b-displays{grid-area:1/1/3/3}.b-pinch{grid-area:1/3/2/5}.b-clip{grid-area:2/3/3/4}.b-lock{grid-area:2/4/3/5}.b-wake{grid-area:3/1/4/3}.b-globe{grid-area:3/3/4/5}
+.b-displays img{padding:34px 34px 0}
+.b-wake img,.b-globe img{left:auto;right:0;width:52%;height:100%;padding:20px 24px 20px 0}
+.b-wake .t,.b-globe .t{max-width:46%}
 /* a picture beside its text; on a phone the text comes first (.duo, or .duo.rev when the picture is on the left) */
 .pic{flex:1 1 420px}
 .pic .shot{max-width:600px;margin:0 auto}
+/* two phones that drift a little: --q follows the page, and each bobs slowly by itself */
+.phones{position:relative;max-width:600px;margin:0 auto;aspect-ratio:1500/1560;container-type:inline-size}
+.phones::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 36.7cqw at 37.3cqw 45.3cqw,rgba(239,156,102,.36),transparent),radial-gradient(circle 36.7cqw at 64cqw 58.7cqw,rgba(115,120,220,.36),transparent);
+  -webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent 96%);mask-image:radial-gradient(closest-side,#000 45%,transparent 96%)}
+.phones img{position:absolute;width:54.67%;max-width:none;height:auto;animation:bob 6s ease-in-out infinite alternate}
+.phones .pa{left:0;top:-3.33cqw;transform:translateY(calc(var(--q,0)*9cqw))}
+.phones .pb{left:45.33%;top:8.67cqw;transform:translateY(calc(var(--q,0)*-9cqw));animation-delay:-3s}
+@keyframes bob{from{translate:0 -1.1cqw}to{translate:0 1.1cqw}}
 .pic .shot.tall{max-width:470px}
 .copy{flex:1 1 400px}
 .copy .lede{margin-top:22px}
@@ -191,12 +264,26 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
 /* ---- responsive ---- */
 @media (max-width:700px){
   .top nav a:not(.get){display:none}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(176px,auto);gap:10px;margin-top:28px}
+  .cell{padding:16px;border-radius:22px}
+  .cell img{height:calc(100% - 56px);padding:14px 14px 0}
+  .b-displays,.b-pinch,.b-wake,.b-globe{grid-area:auto/span 2}.b-clip,.b-lock{grid-area:auto}
+  .b-displays{min-height:270px}
+  .b-displays img{padding:20px 20px 0}
+  .b-clip,.b-lock{min-height:206px}
+  .b-clip img,.b-lock img{height:calc(100% - 80px)}
+  .b-wake img,.b-globe img{width:50%;padding:14px 14px 14px 0}
+  .pinned .pin{padding-top:12px;padding-bottom:12px}
+  .pinned .stage{flex:none;max-height:none;container-type:normal;display:flex;flex-direction:column;margin-top:8px}
+  .pinned .art{position:relative;inset:auto;margin:0 -28px;aspect-ratio:2600/1540;container-type:size}
+  .pinned .wheel{position:relative;order:-1;left:auto;top:auto;height:132px;--row:40px;font-size:17px;margin-bottom:4px}
   .shot.wide{width:150%;max-width:none;margin-left:-25%}
   .doc{padding:36px 0 72px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .cta,.store,.top nav a,.foot nav a,details.row summary::after{transition:none}
+  .phones img{animation:none}
   .sys .flip,.sys .flip::after{animation:none}
   .sys .flip{background:#0A7AFF}.sys .flip::after{transform:translateX(.9em)}
   .ptr,.sys .flip::before{display:none}
