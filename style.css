@@ -134,11 +134,41 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
 .pinned .stage{flex:1 1 0;min-height:0;max-height:calc((min(100vw,1240px) - 56px)/1.6883);container-type:size}
 .pinned .stage{--ox:max(0px,calc((100cqw - 168.8cqh)/2))}
 .pinned .art{position:absolute;inset:0;margin:0;aspect-ratio:auto;container-type:normal;transform:translateX(var(--ox))}
-.pinned .wheel{position:absolute;display:block;left:calc(119cqh + var(--ox));right:0;top:5.84cqh;height:50cqh;margin:0;overflow:hidden;--row:2.9em;font-size:clamp(17px,3.3cqh,25px);
+.show.pinned .wheel{position:absolute;left:calc(119cqh + var(--ox));right:0;top:5.84cqh;height:50cqh;font-size:clamp(17px,3.3cqh,25px)}
+.pinned .wheel{display:block;margin:0;overflow:hidden;--row:2.9em;
   -webkit-mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent)}
 .pinned .wheel::before{content:"";position:absolute;left:0;top:50%;width:2px;height:1.5em;margin-top:-.75em;border-radius:2px;background:var(--ink)}
 .pinned .wheel li{position:absolute;left:0;right:0;top:50%;height:var(--row);margin-top:calc(var(--row)/-2);display:flex;align-items:center;padding:0 0 0 1em;border:0;font-size:inherit;line-height:1.22;
   transform-origin:0 50%;transform:translateY(calc(var(--d,0)*var(--row))) scale(calc(1 - var(--a,0)*.06));opacity:max(0,calc(1 - var(--a,0)*.45))}
+/* ---- Relay: the window picker. A phone built from layers and the Mac's windows as a wheel beside it ---- */
+.winsec{margin-top:clamp(72px,9vw,130px)}
+.wingrid{display:flex;flex-wrap:wrap;flex-direction:row-reverse;align-items:center;gap:28px 40px}
+.wtrack{flex:1 1 420px;min-width:0}
+.wstage{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px)}
+.wstage::before{content:"";position:absolute;left:50%;top:50%;width:min(130%,640px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side at 42% 38%,rgba(255,150,110,.34),transparent),radial-gradient(closest-side at 58% 62%,rgba(108,92,224,.4),transparent);
+  -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 96%);mask-image:radial-gradient(closest-side,#000 40%,transparent 96%)}
+.wphone{position:relative;flex:none;width:min(72%,330px);aspect-ratio:600/1262.6;container-type:inline-size}
+.wbody{height:100%;padding:2.58cqw;border-radius:14.9cqw;background:#0b0c10;box-shadow:inset 0 0 0 max(1px,.33cqw) #4b4e5c,inset 0 0 0 max(2px,.83cqw) #17181d}
+.wscr{position:relative;height:100%;overflow:hidden;border-radius:12.3cqw;background:#e9e9ee}
+.wscr img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
+.wl{opacity:0;transition:opacity .4s,transform .55s cubic-bezier(.3,.7,.2,1)}
+.wl[data-layer="prev"]{transform:translateX(-16%) scale(.94)}
+.wl[data-layer="next"]{transform:translateX(16%) scale(.94)}
+.wl[data-layer="on"]{opacity:1}
+.wstage .wheel{display:none}
+.wstage .wheel b{display:block;font-weight:500}
+.wstage .wheel span{display:block;color:var(--ink2);font-size:.82em}
+.pinned.wtrack{height:calc(100vh + 105vh);height:calc(100svh - 68px + 105vh)}
+.pinned .wstick{position:sticky;top:68px;display:flex;align-items:center;justify-content:center;height:calc(100vh - 68px);height:calc(100svh - 68px);padding:24px 0}
+.pinned .wstage{height:100%;width:100%}
+.pinned .wphone{width:auto;height:min(100%,700px)}
+.pinned .wstage .wheel{display:block;position:relative;flex:0 1 230px;height:min(60%,330px);font-size:clamp(16px,1.5vw,20px);--row:3.4em}
+.pinned .wstage .wheel li{display:block;align-content:center}
+@supports selector(:has(*)){
+  .wingrid:has(.pinned){align-items:flex-start}
+  .wingrid:has(.pinned)>.copy{position:sticky;top:68px;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px)}
+}
 /* the "Also in Pane" grid: cells of different sizes, each a 3D object over its name */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(210px,21vw,264px);gap:14px;margin-top:40px}
 .cell{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#0d0d11,#060608);box-shadow:inset 0 0 0 1px var(--line)}
@@ -148,6 +178,19 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
 .b-displays img{padding:34px 34px 0}
 .b-wake img,.b-globe img{left:auto;right:0;width:52%;height:100%;padding:20px 24px 20px 0}
 .b-wake .t,.b-globe .t{max-width:46%}
+/* the Relay page's grid: four features with a line each, and the phone in a tall cell */
+.b-relay{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(280px,25vw,320px)}
+.b-relay .cell img{height:calc(100% - 118px)}
+.b-relay .d{position:relative;margin-top:6px;font-size:15px;line-height:1.45}
+.b-qr{grid-area:1/1}.b-router{grid-area:1/2}.b-shield{grid-area:2/1}.b-loop{grid-area:2/2}.b-phone{grid-area:1/3/3/4}
+.b-relay .b-phone{padding:0;background:radial-gradient(90% 60% at 50% 38%,rgba(239,156,102,.3),transparent 70%),radial-gradient(90% 60% at 50% 70%,rgba(221,95,184,.28),transparent 70%),linear-gradient(180deg,#0d0d11,#060608)}
+.b-relay .b-phone img{left:50%;top:-2%;width:112%;height:auto;margin-left:-56%;padding:0;transform:translateY(calc(var(--q,0)*-7%))}
+/* the pairing picture: the Mac's corner and the Pane Relay window as two layers */
+.pairbox{position:relative;max-width:600px;margin:0 auto;aspect-ratio:1200/1080;overflow:hidden;container-type:inline-size}
+.pairbox::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 4%,transparent 26%),linear-gradient(180deg,transparent 78%,#000 95%)}
+.pm{position:absolute;left:4.17%;top:4.63%;width:91.67%;aspect-ratio:1;overflow:hidden;border-radius:0 3.67cqw 0 0;box-shadow:0 0 0 .25cqw #2c2e38}
+.pm .mac{display:block;width:100%;height:100%;max-width:none;transform:scale(1.07) translateY(calc(var(--q,0)*2.4cqw))}
+.pm .pop{position:absolute;left:36.9%;top:6.2%;width:61.8%;max-width:none;height:auto;border-radius:2.33cqw;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 3.3cqw 6.7cqw -.8cqw rgba(8,10,40,.6);transform:translateY(calc(var(--q,0)*-5cqw));animation:bob 6s ease-in-out infinite alternate}
 /* a picture beside its text; on a phone the text comes first (.duo, or .duo.rev when the picture is on the left) */
 .pic{flex:1 1 420px}
 .pic .shot{max-width:600px;margin:0 auto}
@@ -273,17 +316,29 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
   .b-clip,.b-lock{min-height:206px}
   .b-clip img,.b-lock img{height:calc(100% - 80px)}
   .b-wake img,.b-globe img{width:50%;padding:14px 14px 14px 0}
+  .b-relay{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .b-relay .cell{grid-area:auto;min-height:150px;padding-right:38%;justify-content:center}
+  .b-relay .cell img{left:auto;right:0;width:38%;height:100%;padding:14px 10px 14px 0}
+  .b-relay .b-phone{height:430px;padding:0}
+  .b-relay .b-phone img{left:50%;right:auto;width:74%;height:auto;margin-left:-37%;padding:0}
   .pinned .pin{padding-top:12px;padding-bottom:12px}
+  .wingrid:has(.pinned)>.copy{position:static;display:block;min-height:0}
+  .pinned .wstick{padding:16px 0}
+  .pinned .wstage{flex-direction:column;gap:10px}
+  .pinned .wphone{flex:1 1 0;min-height:0;height:auto;max-height:600px}
+  .pinned .wstage .wheel{order:-1;flex:none;width:100%;height:126px;font-size:17px;--row:38px}
+  .pinned .wstage .wheel li{display:flex;align-items:baseline;gap:.5em}
+  .wstage .wheel span{font-size:.9em}
   .pinned .stage{flex:none;max-height:none;container-type:normal;display:flex;flex-direction:column;margin-top:8px}
   .pinned .art{position:relative;inset:auto;margin:0 -28px;aspect-ratio:2600/1540;container-type:size}
-  .pinned .wheel{position:relative;order:-1;left:auto;top:auto;height:132px;--row:40px;font-size:17px;margin-bottom:4px}
+  .show.pinned .wheel{position:relative;order:-1;left:auto;top:auto;height:132px;--row:40px;font-size:17px;margin-bottom:4px}
   .shot.wide{width:150%;max-width:none;margin-left:-25%}
   .doc{padding:36px 0 72px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .cta,.store,.top nav a,.foot nav a,details.row summary::after{transition:none}
-  .phones img{animation:none}
+  .phones img,.pm .pop{animation:none}
   .sys .flip,.sys .flip::after{animation:none}
   .sys .flip{background:#0A7AFF}.sys .flip::after{transform:translateX(.9em)}
   .ptr,.sys .flip::before{display:none}

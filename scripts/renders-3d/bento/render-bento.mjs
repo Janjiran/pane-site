@@ -15,7 +15,7 @@ await new Promise((r) => server.on('listening', r));
 const b = await puppeteer.launch({ headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const pg = await b.newPage(); pg.on('pageerror', (e) => console.log('[err]', e.message)); pg.on('console', (m) => { if (m.type() === 'error') console.log('[page]', m.text()); });
 await pg.goto(`http://127.0.0.1:${server.address().port}/_bento.html`, { waitUntil: 'networkidle0' });
-const SIZE = { displays: [1400, 1120], pinch: [1400, 800] };
+const SIZE = { displays: [1400, 1120], pinch: [1400, 800], router: [1100, 800], loop: [1100, 760] };
 for (const name of await pg.evaluate(() => window.bentoNames)) {
   if (only.length && !only.includes(name)) continue;
   const [w, h] = SIZE[name] || [1000, 800];

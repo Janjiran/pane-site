@@ -131,6 +131,56 @@ const SCENES = {
     path.rotation.set(1.22, 0.32, 0); g.add(path);
     return { rot: [-0.22, 0.3, 0.12], fill: 0.86, bloom: 0.32 };
   },
+  // ---- the Relay page ----
+  // a tile with a code to scan
+  qr(g) {
+    const size = 1.6, depth = 0.4, e1 = 0.62, e2 = 0.36, w = lit('#eef0ff', 1.9), N = 11, c = 0.098, on = (x, y) => paneZ(x, y, size, depth, e1, e2);
+    add(g, paneGeometry(size, depth, e1, e2, 200, 100), obsidian());
+    const at = (i, j) => [(i - (N - 1) / 2) * c, ((N - 1) / 2 - j) * c], eye = (i, j) => (i < 3 && j < 3) || (i > N - 4 && j < 3) || (i < 3 && j > N - 4);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      if (eye(i, j) || rnd() < 0.5) continue;
+      const [x, y] = at(i, j); add(g, new THREE.BoxGeometry(c * 0.8, c * 0.8, 0.03), w, [x, y, on(x, y) + 0.004]);
+    }
+    for (const [i, j] of [[1, 1], [N - 2, 1], [1, N - 2]]) {            // the three corner marks: a ring and a dot
+      const [x, y] = at(i, j), h = c * 1.06, z = on(x, y) + 0.012, k = 0.03;
+      tube(g, [V(x - h, y - h, z), V(x + h, y - h, z), V(x + h, y + h, z), V(x - h, y + h, z)].flatMap((p, n, a) => { const q = a[(n + 1) % 4]; return [p.clone().lerp(q, 0.18), p.clone().lerp(q, 0.82)]; }), k, w, true);
+      add(g, new THREE.BoxGeometry(c * 0.8, c * 0.8, 0.03), w, [x, y, z - 0.006]);
+    }
+    return { rot: [-0.3, 0.42, 0.05], fill: 0.74 };
+  },
+  // a router: a box, two antennas, lights on the front
+  router(g) {
+    const body = new THREE.MeshPhysicalMaterial({ color: 0x08080b, roughness: 0.12, metalness: 0, ior: 1.6 });
+    add(g, slabGeometry(2.1, 0.5, 0.95, 0.17, 0.11), body, [0, -0.45, 0]);
+    for (const s of [-1, 1]) { const a = new THREE.Group(); add(a, new THREE.CylinderGeometry(0.05, 0.05, 1.05, 20), body, [0, 0.52, 0]); add(a, new THREE.SphereGeometry(0.05, 16, 12), body, [0, 1.045, 0]);
+      a.position.set(s * 0.78, -0.24, -0.32); a.rotation.z = -s * 0.2; g.add(a); }
+    const w = lit(), v = lit('#b78cff', 2.4);
+    [-0.72, -0.54, -0.36].forEach((x, i) => add(g, new THREE.SphereGeometry(0.038, 14, 10), i === 0 ? v : w, [x, -0.45, 0.478]));
+    tube(g, [V(0.3, -0.45, 0.48), V(0.74, -0.45, 0.48)], 0.026, w);
+    for (const r of [0.22, 0.4, 0.58]) { const p = []; for (let a = 52; a <= 128; a += 4) p.push(V(r * Math.cos(a * Math.PI / 180), 0.02 + r * Math.sin(a * Math.PI / 180), -0.32)); tube(g, p, 0.024, w); }
+    return { rot: [-0.32, 0.5, 0.04], fill: 0.84 };
+  },
+  // a shield with a tick
+  shield(g) {
+    const sh = new THREE.Shape(); sh.moveTo(0, 0.92);
+    sh.bezierCurveTo(-0.3, 0.8, -0.56, 0.76, -0.76, 0.74); sh.lineTo(-0.76, 0.06); sh.bezierCurveTo(-0.76, -0.5, -0.36, -0.84, 0, -1.02);
+    sh.bezierCurveTo(0.36, -0.84, 0.76, -0.5, 0.76, 0.06); sh.lineTo(0.76, 0.74); sh.bezierCurveTo(0.56, 0.76, 0.3, 0.8, 0, 0.92);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.11, bevelSize: 0.1, bevelSegments: 14, curveSegments: 48 }); geo.translate(0, 0, -0.05);
+    add(g, geo, obsidian());
+    tube(g, [V(-0.3, -0.02, 0.18), V(-0.08, -0.24, 0.18), V(0.32, 0.22, 0.18)], 0.055, lit());
+    return { rot: [-0.18, 0.5, 0.04], fill: 0.8 };
+  },
+  // a loop that never ends, with a light going round it
+  loop(g) {
+    const pts = [], a = 1.15, at = (t) => { const d = 1 + Math.sin(t) ** 2; return V(a * Math.cos(t) / d, a * Math.sin(t) * Math.cos(t) / d, 0.13 * Math.sin(t)); };
+    for (let t = 0; t < Math.PI * 2; t += Math.PI / 60) pts.push(at(t));
+    tube(g, pts, 0.14, obsidian(), true);
+    const trail = []; for (let t = 0.3; t <= 1.02; t += 0.04) { const p = at(t); p.z += 0.155; trail.push(p); }
+    tube(g, trail, 0.022, lit('#b78cff', 2.2));
+    const bead = at(1.02); add(g, new THREE.SphereGeometry(0.07, 20, 14), lit('#ffffff', 3), [bead.x, bead.y, bead.z + 0.16]);
+    return { rot: [-0.5, 0.36, 0.08], fill: 0.88 };
+  },
 };
 
 // Draws one object into the canvas on a clear background, centred, `fill` of the shorter side.
