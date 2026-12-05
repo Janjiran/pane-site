@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=e5964fb0">
+<link rel="stylesheet" href="style.css?v=ab9b385f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pane.video/#org","name":"Understudios","url":"https://pane.video/","logo":"https://pane.video/icon-512.png"},{"@type":"WebSite","name":"Pane","url":"https://pane.video/","publisher":{"@id":"https://pane.video/#org"}},{"@type":"MobileApplication","name":"Pane: VNC Remote Desktop","alternateName":"Pane","operatingSystem":"iOS, iPadOS","applicationCategory":"UtilitiesApplication","url":"https://pane.video/","downloadUrl":"https://apps.apple.com/app/id6823900085","image":"https://pane.video/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://pane.video/#org"}}]}</script>
 </head>
 <body>
@@ -41,70 +41,70 @@
   <section class="wrap hero">
     <div class="hero-copy over">
       <h1>Remote desktop for Mac, on iPhone and iPad.</h1>
-      <p class="lede">Pane controls your Mac through the Screen Sharing built into macOS. There is nothing to install on the Mac and no account to make.</p>
+      <p class="lede">Uses the Screen Sharing built into macOS. Nothing to install on the Mac, no account.</p>
       <div class="actions">
         <a class="store" href="https://apps.apple.com/app/id6823900085"><svg aria-hidden="true"><use href="#apple"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
         <span class="fine">Free, for iPhone and iPad.</span>
       </div>
     </div>
-    <div class="hero-art"><img class="shot" src="img/logo-3d.webp" width="2400" height="2080" fetchpriority="high" alt="The Pane mark as four black glass tiles, each catching a white highlight and a blue and magenta glow"></div>
+    <div class="hero-art"><img data-live="logo" class="shot" src="img/logo-live.webp" width="2000" height="1732" fetchpriority="high" alt="The Pane mark as four black glass tiles, each catching a white highlight and a blue and magenta glow"></div>
+  </section>
+
+  <section class="wrap sec show" aria-labelledby="show-h">
+    <div class="over">
+      <h2 class="h2" id="show-h">Your Mac’s screen, live.</h2>
+      <p class="lede">Touch it directly, or use the screen as a trackpad.</p>
+    </div>
+    <img class="shot" src="img/devices.webp" width="2600" height="1540" loading="lazy" alt="The same Mac desktop, a Finder window open, on an iPad with Pane’s row of Mac keys along the bottom and on an iPhone held sideways">
   </section>
 
   <section class="wrap sec keys" aria-labelledby="keys-h">
-    <img class="shot wide" src="img/keys-3d.webp" width="2000" height="1000" loading="lazy" alt="Four keys: Command, lit, then Option, Control and Shift">
-    <div class="split over">
+    <div class="over">
       <h2 class="h2" id="keys-h">The whole keyboard, ⌘ included.</h2>
-      <p class="lede">Modifiers live in a dock at the bottom of the session. Tap one to hold it for the next key, tap twice to keep it held. Use the screen as a trackpad or touch things directly.</p>
+      <p class="lede">Tap a key to hold it. Tap twice to lock it.</p>
     </div>
+    <img data-live="keys" class="shot wide" src="img/keys-live.webp" width="2000" height="1000" loading="lazy" alt="Four keys: Command, held, then Option, Control and Shift">
   </section>
 
-  <section class="wrap sec duo" aria-labelledby="macs-h">
-    <div class="phones"><img class="shot" src="img/phones-3d.webp" width="2000" height="1440" loading="lazy" alt="Two iPhones: a session with a code editor on the Mac, and the Pane home screen listing saved Macs"></div>
-    <div class="over">
+  <section class="wrap sec duo rev" aria-labelledby="macs-h">
+    <div class="pic"><img class="shot" src="img/phones.webp" width="1500" height="1560" loading="lazy" alt="Two iPhones: Pane’s home screen with Studio mini ready to resume, and a session with the Mac’s keys above the keyboard"></div>
+    <div class="copy over">
       <h2 class="h2" id="macs-h">Finds your Macs. Remembers the login.</h2>
       <div class="rows">
-        <div class="row"><h3 class="t">Nearby Macs show up by themselves</h3><p class="d">Macs with Screen Sharing on appear in the list. Or type a name or an address, like <span class="mono">studio-mini.local</span>.</p></div>
-        <div class="row"><h3 class="t">Logins stay on the device</h3><p class="d">Saved in your iPhone’s Keychain and unlocked with Face ID. Pane talks straight to the Mac.</p></div>
-        <div class="row last"><h3 class="t">One tap back in</h3><p class="d">Resume where you left off, wake a sleeping Mac, see what is online.</p></div>
+        <div class="row"><h3 class="t">Nearby Macs show up by themselves</h3></div>
+        <div class="row"><h3 class="t">Logins stay in your Keychain, behind Face ID</h3></div>
+        <div class="row last"><h3 class="t">One tap back into the last session</h3></div>
       </div>
     </div>
-  </section>
-
-  <section class="wrap sec duo rev" aria-labelledby="ipad-h">
-    <div class="ipad-copy over">
-      <h2 class="h2" id="ipad-h">On iPad, the dials at hand.</h2>
-      <p class="lede">Latency, frame rate, displays, quality and clipboard sit in a panel beside the screen. Pinch to zoom, two fingers to pan.</p>
-    </div>
-    <div class="ipad"><img class="shot" src="img/ipad-3d.webp" width="2000" height="1400" loading="lazy" alt="Pane on iPad: Your Macs, with Studio mini ready to resume and two new Macs found nearby"></div>
   </section>
 
   <section class="wrap sec" aria-labelledby="also-h">
     <h2 class="h2" id="also-h">Also in Pane</h2>
     <div class="rows c3">
-      <div class="row"><h3 class="t">Every display</h3><p class="d">Switch between the Mac’s displays in the middle of a session.</p></div>
-      <div class="row"><h3 class="t">Quality that adapts</h3><p class="d">Auto follows the network. Or pick Sharp or Fast yourself.</p></div>
-      <div class="row"><h3 class="t">Shared clipboard</h3><p class="d">Text copied on the iPhone lands on the Mac, and the other way round.</p></div>
-      <div class="row"><h3 class="t">Lock on disconnect</h3><p class="d">One switch, and the Mac locks itself when the session ends.</p></div>
-      <div class="row"><h3 class="t">Wake-on-LAN</h3><p class="d">A sleeping Mac on your network wakes when you connect.</p></div>
-      <div class="row"><h3 class="t">Works with your VPN</h3><p class="d">Tailscale, a VPN or a public address all work as they are.</p></div>
+      <div class="row"><h3 class="t">Switch between the Mac’s displays</h3></div>
+      <div class="row"><h3 class="t">Shared clipboard</h3></div>
+      <div class="row"><h3 class="t">Wake a sleeping Mac</h3></div>
+      <div class="row"><h3 class="t">Lock the Mac when you leave</h3></div>
+      <div class="row"><h3 class="t">Pinch to zoom, two fingers to pan</h3></div>
+      <div class="row"><h3 class="t">Works over Tailscale or any VPN</h3></div>
     </div>
   </section>
 
   <section class="wrap sec relay-teaser" aria-labelledby="relay-h">
-    <img class="shot wide" src="img/relay-3d.webp" width="2200" height="1120" loading="lazy" alt="Two glass tiles joined by a thread of light through a small bead: the Mac at home, the relay, and you">
     <div class="split over">
       <h2 class="h2" id="relay-h">The Mac stays home. You don’t have to.</h2>
       <div>
-        <p class="lede">Pane Relay is a small app for your Mac. Scan its code with the iPhone camera and Pane reaches the Mac from any network, with no VPN and no router settings. At home Pane still connects directly.</p>
+        <p class="lede">Pane Relay reaches your Mac from any network. No VPN, no router settings.</p>
         <div class="actions"><a class="cta ghost" href="/relay">About Pane Relay</a><span class="fine">Free to try, no card.</span></div>
       </div>
     </div>
+    <img data-live="relay" class="shot wide" src="img/relay-live-2.webp" width="2200" height="1120" loading="lazy" alt="A Mac at home and an iPhone somewhere else show the same desktop, joined by a line of light through a small relay">
   </section>
 
   <section class="wrap final">
     <h2>Your Macs, one tap away.</h2>
-    <p class="lede">Free on the App Store. No account, nothing to install on the Mac, nothing in between.</p>
     <a class="store" href="https://apps.apple.com/app/id6823900085"><svg aria-hidden="true"><use href="#apple"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+    <span class="fine">Free, for iPhone and iPad.</span>
   </section>
 </main>
 
@@ -121,5 +121,6 @@
     </nav>
   </div>
 </footer>
+<script type="module">if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const go=()=>(window.requestIdleCallback||setTimeout)(()=>import('/js/pane3d.js?v=e128a55b'));document.readyState==='complete'?go():addEventListener('load',go)}</script>
 </body>
 </html>

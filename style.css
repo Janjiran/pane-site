@@ -42,6 +42,11 @@ h1{margin:0;font-size:clamp(46px,6.1vw,88px);font-weight:600;letter-spacing:-.05
 .sec{padding-top:clamp(72px,9vw,130px)}
 .shot{display:block;width:100%;height:auto;mix-blend-mode:lighten;pointer-events:none;-webkit-user-select:none;user-select:none}
 .shot.wide{margin-left:auto;margin-right:auto}
+/* a live scene (js/pane3d.js) lays its canvas over the still picture and the picture fades out */
+.hero-art,.keys,.relay-teaser,.relay-hero{position:relative}
+.live3d{position:absolute;display:block;pointer-events:none}
+.shot[data-live]{transition:opacity .35s}
+.shot.live-on{opacity:0}
 .over{position:relative;z-index:1}
 .split{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:20px 64px}
 .split>*{flex:1 1 380px;min-width:0}
@@ -52,7 +57,14 @@ h1{margin:0;font-size:clamp(46px,6.1vw,88px);font-weight:600;letter-spacing:-.05
 .rows{display:grid;gap:0 40px;margin-top:36px}
 .rows.c3{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
 .rows.c4{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.rows.faq{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:0 56px}
+.rows.faq{display:block;max-width:820px}
+details.row{display:block;padding:0}
+details.row summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none}
+details.row summary::-webkit-details-marker{display:none}
+details.row summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:1.5px solid var(--ink2);border-bottom:1.5px solid var(--ink2);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+details.row[open] summary::after{transform:translateY(2px) rotate(225deg)}
+details.row .d{padding:0 40px 24px 0}
+details.row:last-child{border-bottom:1px solid var(--line)}
 .row{display:flex;flex-direction:column;gap:6px;padding:22px 0;border-top:1px solid var(--line)}
 .row.last{border-bottom:1px solid var(--line)}
 ol.rows{list-style:none;padding:0;margin-bottom:0}
@@ -68,15 +80,18 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
 .hero-copy .lede{margin-top:28px;max-width:520px}
 .hero-art{flex:1 1 460px;min-width:0}
 .hero-art .shot{width:142%;max-width:none;margin:-6% -30% -14% -12%}
-.keys .shot{max-width:1120px;margin-top:-9%;margin-bottom:-6%}
-.phones{flex:1.25 1 460px}
-.phones .shot{width:150%;max-width:none;margin:-14% -25%}
-.phones+div{flex:1 1 400px}
-.ipad-copy{flex:1 1 380px}
-.ipad-copy .lede{margin-top:22px;max-width:460px}
-.ipad{flex:1.35 1 480px}
-.ipad .shot{width:140%;max-width:none;margin:-14% -24% -14% -16%}
-.relay-teaser .shot{max-width:1100px;margin-top:-8%;margin-bottom:-5%}
+.keys .shot{max-width:1120px;margin-top:-3%;margin-bottom:-9%}
+.keys .lede,.show .lede{margin-top:18px}
+.show .shot{width:calc(100% + 56px);max-width:none;margin:28px -28px 0}
+/* a picture beside its text; on a phone the text comes first (.duo, or .duo.rev when the picture is on the left) */
+.pic{flex:1 1 420px}
+.pic .shot{max-width:600px;margin:0 auto}
+.copy{flex:1 1 400px}
+.copy .lede{margin-top:22px}
+.copy .rows{margin-top:32px}
+.steps .step{display:grid;grid-template-columns:44px 1fr;gap:6px 8px}
+.steps .num{grid-row:span 2;font-size:32px;line-height:1.1}
+.relay-teaser .shot{max-width:1100px;margin-top:-1%;margin-bottom:-7%}
 .relay-teaser .actions{margin-top:30px}
 .relay-teaser .cta{min-height:46px;padding:0 20px;font-size:15.5px}
 .relay-hero{padding-top:72px}
@@ -85,11 +100,6 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
 .relay-hero .shot{max-width:1180px;margin-top:-3%;margin-bottom:-7%}
 .tomac{margin:22px 0 0;max-width:580px;font-size:15px;color:var(--ink2)}
 .tomac b{color:var(--ink);font-weight:500}
-.windows{flex:1.1 1 440px}
-.windows .shot{width:128%;max-width:none;margin:-10% -14%}
-.windows+div{flex:1 1 400px}
-.windows+div .lede{margin-top:22px}
-.windows+div .rows{margin-top:32px}
 .after-art{padding-top:clamp(40px,5vw,70px)}
 /* ---- pricing ---- */
 .price{display:flex;flex-wrap:wrap;align-items:flex-start;gap:40px 64px}
@@ -106,6 +116,7 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
 .final h2{margin:0;font-size:clamp(42px,6.1vw,88px);font-weight:600;letter-spacing:-.05em;line-height:.98;text-wrap:balance}
 .final .lede{margin-top:24px;max-width:520px}
 .final .store,.final .ctas{margin-top:36px}
+.final .fine{margin-top:16px}
 /* ---- footer ---- */
 .foot{border-top:1px solid var(--line)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px 48px;padding-top:48px;padding-bottom:56px}
@@ -184,7 +195,7 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .cta,.store,.top nav a,.foot nav a{transition:none}
+  .cta,.store,.top nav a,.foot nav a,details.row summary::after{transition:none}
   .sys .flip,.sys .flip::after{animation:none}
   .sys .flip{background:#0A7AFF}.sys .flip::after{transform:translateX(.9em)}
   .ptr,.sys .flip::before{display:none}
