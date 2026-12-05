@@ -145,6 +145,6 @@
 </footer>
 <script>(()=>{const ua=navigator.userAgent;if(!(/iPhone|iPod|iPad|Android/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)))return;const url='https://pane.video/get?s=share';const tip=document.querySelector('.tomac');if(tip)tip.hidden=false;document.querySelectorAll('a[href*="PaneRelay.dmg"]').forEach(a=>{a.textContent='Send to my Mac';a.href='/get?s=phone';a.addEventListener('click',async e=>{e.preventDefault();try{if(navigator.share)await navigator.share({title:'Pane Relay for Mac',url});else{await navigator.clipboard.writeText(url);a.textContent='Link copied'}}catch(_){}})})})();</script>
 <script>(()=>{const open=()=>{let d=null;try{d=location.hash&&document.querySelector(location.hash)}catch(e){}if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};open();addEventListener('hashchange',open)})()</script>
-<script type="module">if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const go=()=>(window.requestIdleCallback||setTimeout)(()=>import('/js/pane3d.js?v=221abdb9'));document.readyState==='complete'?go():addEventListener('load',go)}</script>
+<script type="module">if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const go=()=>(window.requestIdleCallback||setTimeout)(()=>import('/js/pane3d.js?v=1a81087c'));document.readyState==='complete'?go():addEventListener('load',go)}</script>
 </body>
 </html>

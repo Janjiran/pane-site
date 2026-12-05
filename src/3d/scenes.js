@@ -22,15 +22,15 @@ function pointerOn(obj, camera, f, reach) {
 // and the pillow under the pointer comes forward.
 function makeLogo({ scene, camera }) {
   const size = 1, gap = 0.17, geo = paneGeometry(size, 0.44, 0.62, 0.42), mat = obsidian();
-  // at rest the tiles face the viewer, like the app icon; they tilt only with the pointer, the scroll and the drift
-  const group = new THREE.Group(), rest = [0, 0, 0];
+  // the hero keeps its tilt; the app icon is the same four tiles facing straight
+  const group = new THREE.Group(), rest = [-0.3, 0.45, 0.06];
   const tiles = [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([x, y], i) => {
     const m = new THREE.Mesh(geo, mat);
-    m.position.set(x * (size + gap) / 2, y * (size + gap) / 2, 0);
+    m.position.set(x * (size + gap) / 2, y * (size + gap) / 2, (i - 1.5) * 0.16);
     m.userData = { z: m.position.z, push: 0 };
     group.add(m); return m;
   });
-  group.rotation.set(...rest); group.scale.setScalar(0.9); scene.add(group);
+  group.rotation.set(...rest); scene.add(group);
   camera.fov = 26; camera.position.set(0, 0, 6.4); camera.lookAt(0, 0, 0);
   let rx = 0, ry = 0;
   return {
