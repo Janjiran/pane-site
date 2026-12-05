@@ -170,18 +170,19 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
   .wingrid:has(.pinned)>.copy{position:sticky;top:68px;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px)}
 }
 /* the "Also in Pane" grid: cells of different sizes, each a 3D object over its name */
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(210px,21vw,264px);gap:14px;margin-top:40px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(250px,23.5vw,300px);gap:14px;margin-top:40px}
 .cell{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#0d0d11,#060608);box-shadow:inset 0 0 0 1px var(--line)}
-.cell img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 58px);max-width:none;padding:22px 22px 0;object-fit:contain;pointer-events:none}
+.cell img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 112px);max-width:none;padding:22px 22px 0;object-fit:contain;pointer-events:none}
+.cell .d{position:relative;margin-top:6px;font-size:15px;line-height:1.45}
 .cell .t{position:relative;text-wrap:balance}
 .b-displays{grid-area:1/1/3/3}.b-pinch{grid-area:1/3/2/5}.b-clip{grid-area:2/3/3/4}.b-lock{grid-area:2/4/3/5}.b-wake{grid-area:3/1/4/3}.b-globe{grid-area:3/3/4/5}
 .b-displays img{padding:34px 34px 0}
 .b-wake img,.b-globe img{left:auto;right:0;width:52%;height:100%;padding:20px 24px 20px 0}
-.b-wake .t,.b-globe .t{max-width:46%}
+.b-wake .t,.b-globe .t,.b-wake .d,.b-globe .d{max-width:46%}
+.b-clip img,.b-lock img{height:calc(100% - 132px)}
 /* the Relay page's grid: four features with a line each, and the phone in a tall cell */
 .b-relay{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(280px,25vw,320px)}
 .b-relay .cell img{height:calc(100% - 118px)}
-.b-relay .d{position:relative;margin-top:6px;font-size:15px;line-height:1.45}
 .b-qr{grid-area:1/1}.b-router{grid-area:1/2}.b-shield{grid-area:2/1}.b-loop{grid-area:2/2}.b-phone{grid-area:1/3/3/4}
 .b-relay .b-phone{padding:0;background:radial-gradient(90% 60% at 50% 38%,rgba(239,156,102,.3),transparent 70%),radial-gradient(90% 60% at 50% 70%,rgba(221,95,184,.28),transparent 70%),linear-gradient(180deg,#0d0d11,#060608)}
 .b-relay .b-phone img{left:50%;top:-2%;width:112%;height:auto;margin-left:-56%;padding:0;transform:translateY(calc(var(--q,0)*-7%))}
@@ -307,15 +308,13 @@ ol.rows{list-style:none;padding:0;margin-bottom:0}
 /* ---- responsive ---- */
 @media (max-width:700px){
   .top nav a:not(.get){display:none}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(176px,auto);gap:10px;margin-top:28px}
-  .cell{padding:16px;border-radius:22px}
-  .cell img{height:calc(100% - 56px);padding:14px 14px 0}
-  .b-displays,.b-pinch,.b-wake,.b-globe{grid-area:auto/span 2}.b-clip,.b-lock{grid-area:auto}
-  .b-displays{min-height:270px}
-  .b-displays img{padding:20px 20px 0}
-  .b-clip,.b-lock{min-height:206px}
-  .b-clip img,.b-lock img{height:calc(100% - 80px)}
-  .b-wake img,.b-globe img{width:50%;padding:14px 14px 14px 0}
+  .bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:10px;margin-top:28px}
+  .cell{grid-area:auto;padding:16px;border-radius:22px}
+  .b-pinch,.b-displays{min-height:250px}.b-displays{min-height:300px}
+  .b-pinch img,.b-displays img{height:calc(100% - 96px);padding:16px 16px 0}
+  .b-clip,.b-lock,.b-wake,.b-globe{min-height:150px;padding-right:38%;justify-content:center}
+  .b-clip img,.b-lock img,.b-wake img,.b-globe img{left:auto;right:0;width:38%;height:100%;padding:14px 10px 14px 0}
+  .b-wake .t,.b-globe .t,.b-wake .d,.b-globe .d{max-width:none}
   .b-relay{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
   .b-relay .cell{grid-area:auto;min-height:150px;padding-right:38%;justify-content:center}
   .b-relay .cell img{left:auto;right:0;width:38%;height:100%;padding:14px 10px 14px 0}
