@@ -34,7 +34,14 @@ export default {
     if (request.method === 'GET' && match[1].endsWith('.dmg') && firstChunk(request) && !BOT.test(request.headers.get('user-agent') ?? '')) {
       // `s` says which page or app screen the download came from (`/get` passes its own source on).
       const from = source(url.searchParams.get('s'));
-      ctx.waitUntil(capture(env, 'relay_downloaded', { file: match[1], device: device(request, from), source: from }));
+      // Pane Relay updating itself (`PaneRelay/<version>`, 1.4 on) is not a new download: counted apart, so
+      // `relay_downloaded` stays comparable with the hosts that start for the first time.
+      const updating = /^PaneRelay\/(\d+(?:\.\d+){0,3})\b/.exec(request.headers.get('user-agent') ?? '');
+      ctx.waitUntil(
+        updating
+          ? capture(env, 'relay_update_downloaded', { file: match[1], from_version: updating[1] })
+          : capture(env, 'relay_downloaded', { file: match[1], device: device(request, from), source: from }),
+      );
     }
     const headers = new Headers();
     object.writeHttpMetadata(headers);

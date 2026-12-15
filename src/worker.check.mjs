@@ -89,6 +89,12 @@ assert.equal((await visit('/i/anything-else', { ua: INSTALLER, navigate: false }
 got = await visit('/download/PaneRelay.dmg?s=install', { ua: INSTALLER, navigate: false });
 assert.deepEqual([got.event, got.props.device, got.props.source], ['relay_downloaded', 'mac', 'install']);
 
+// Pane Relay updating itself is counted apart from downloads, with the version it updates from.
+got = await visit('/download/PaneRelay.dmg?s=update', { ua: 'PaneRelay/1.4.0', navigate: false });
+assert.deepEqual([got.status, got.event, got.props.file, got.props.from_version], [200, 'relay_update_downloaded', 'PaneRelay.dmg', '1.4.0']);
+assert.equal(got.props.device, undefined);
+assert.equal((await visit('/download/PaneRelay.dmg?s=update', { ua: 'PaneRelay/1.4.0', navigate: false, headers: { range: 'bytes=4096-' } })).event, undefined);
+
 // Old addresses still redirect.
 assert.equal((await visit('/relay.html')).status, 301);
 
