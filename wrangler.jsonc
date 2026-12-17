@@ -10,7 +10,7 @@
     { "pattern": "www.pane.video", "custom_domain": true }
   ],
   // Keep the workers.dev URL alive: wrangler turns it off once routes exist, and app builds up to 17 link
-  // to pane-site.jiranjan03.workers.dev. The Worker redirects that host to pane.video.
+  // to the account's workers.dev address. The Worker redirects that host to pane.video.
   "workers_dev": true,
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
