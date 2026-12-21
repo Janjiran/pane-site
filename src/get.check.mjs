@@ -36,10 +36,10 @@ function load(path, device = 'desktop', share = true) {
 for (const tag of ['session', 'relay-by-hand', 'relay-options', 'relay-takeover', 'relay-background',
   'relay-locked', 'relay-dark', 'relay-covered', 'relay-no-terminal', 'relay-no-code', 'relay-busy',
   'relay-ended', 'relay-failed', 'relay-timeout', 'relay-ask', 'relay-ask-no-code', 'relay-ask-failed',
-  'relay-ask-stopped', 'relay-outside']) {
+  'relay-ask-stopped', 'relay-connect-failed', 'relay-outside']) {
   for (const path of ['/get?s=' + tag, '/get/' + tag]) {
     const page = load(path);
-    assert.deepEqual(page.visible, ['.from-app', tag === 'relay-outside' ? '.by-scan' : '.by-session'], path);
+    assert.deepEqual(page.visible, ['.from-app', tag === 'relay-outside' || tag === 'relay-connect-failed' ? '.by-scan' : '.by-session'], path);
     assert.equal(page.link.href, dmg + '?s=' + tag);
     assert.equal(page.location.href, page.link.href);
     for (const device of ['phone', 'tablet']) {

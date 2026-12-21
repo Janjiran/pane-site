@@ -80,7 +80,7 @@
   const tag = source && /^[a-z0-9-]{1,32}$/.test(source) ? source : '';
   // Only links sent by the install sheet change the steps. Site links such as ?s=relay keep the public page.
   const fromApp = tag === 'session' || [
-    'relay-outside', 'relay-options', 'relay-by-hand', 'relay-takeover', 'relay-background',
+    'relay-outside', 'relay-connect-failed', 'relay-options', 'relay-by-hand', 'relay-takeover', 'relay-background',
     'relay-locked', 'relay-dark', 'relay-covered', 'relay-no-terminal', 'relay-no-code',
     'relay-busy', 'relay-ended', 'relay-failed', 'relay-timeout',
     'relay-ask', 'relay-ask-no-code', 'relay-ask-failed', 'relay-ask-stopped',
@@ -92,7 +92,7 @@
     if (fromApp) {
       document.querySelectorAll('.by-camera').forEach(e => { e.hidden = true; });
       document.querySelectorAll('.from-app').forEach(e => { e.hidden = false; });
-      const pairing = tag === 'relay-outside' ? '.by-scan' : '.by-session';
+      const pairing = tag === 'relay-outside' || tag === 'relay-connect-failed' ? '.by-scan' : '.by-session';
       document.querySelectorAll(pairing).forEach(e => { e.hidden = false; });
     }
     setTimeout(() => { location.href = dmg; }, 600);
