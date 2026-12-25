@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Pane Relay for Windows</title>
+<meta name="description" content="Download Pane Relay for Windows and open your PC from Pane on your iPhone or iPad.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=5889bf9d">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/mark-3d-2.webp" width="30" height="30" alt="">Pane</a>
+    <nav><a href="/relay">Pane Relay</a><a href="/support#guides">Guides</a><a href="/support">Support</a><a class="get" href="https://apps.apple.com/app/id6823900085">Get the app</a></nav>
+  </div>
+</header>
+
+
+<main class="wrap">
+  <article class="doc">
+    <div id="on-pc">
+      <h1>Pane Relay is downloading.</h1>
+      <p class="meta">Nothing happened? <a id="file" href="/download/pc/PaneRelay-x64.exe">Download Pane Relay for Windows</a> (Windows 10 or 11, Home too).</p>
+      <h2>Three steps on this PC</h2>
+      <ol>
+        <li>Open <strong>PaneRelay.exe</strong> from the browser’s downloads list. If the browser asks whether to keep it, choose <strong>Keep</strong>.</li>
+        <li>Windows doesn’t know the app yet. Choose <strong>More info</strong>, then <strong>Run anyway</strong>, then <strong>Yes</strong>.</li>
+        <li>Pane Relay shows a code. Point the iPhone or iPad camera at it: Pane opens and adds this PC.</li>
+      </ol>
+      <h3>No Pane on the phone yet?</h3>
+      <p>Get it at <a href="/">pane.video</a>, then scan the code again. It stays on the screen, and it comes back when you sign in to Windows until a phone is connected.</p>
+      <p>The first 14 days on this PC are free. After that, Pane Relay comes with Pane Pro in the iPhone or iPad app, or costs $19 a year on its own.</p>
+      <p class="note"><a href="/get">Pane Relay for Mac</a></p>
+    </div>
+    <div id="elsewhere" hidden>
+      <h1>Pane Relay installs on your PC.</h1>
+      <p class="meta">Open this page there and the download starts.</p>
+      <p><a class="cta" id="send" href="https://pane.video/pc">Send to my PC</a></p>
+      <p>Or type <strong>pane.video/pc</strong> into a browser on the PC.</p>
+      <p class="note"><a href="/get">Pane Relay for Mac</a></p>
+    </div>
+  </article>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/"><img src="/img/mark-3d-2.webp" width="30" height="30" alt="">Pane</a>
+      <p>© 2026 Understudios. Mac, macOS, iPhone, iPad, Face ID and Touch ID are trademarks of Apple Inc. Windows is a trademark of Microsoft.</p>
+    </div>
+    <nav>
+      <div><b>Product</b><a href="/">Pane for iPhone and iPad</a><a href="/relay">Pane Relay</a><a href="https://apps.apple.com/app/id6823900085">App Store</a></div>
+      <div><b>Guides</b><a href="/control-mac-from-iphone">Control a Mac from iPhone</a><a href="/headless-mac-mini-ipad">Headless Mac mini and iPad</a><a href="/wake-mac-from-iphone">Wake a Mac from iPhone</a><a href="/support#guides">All guides</a></div>
+      <div><b>Help</b><a href="/support">Support</a><a href="/privacy">Privacy policy</a><a href="mailto:support@pane.video">Contact</a></div>
+    </nav>
+  </div>
+</footer>
+<script>
+(async () => {
+  const windows = /Windows NT/.test(navigator.userAgent);
+  const given = new URLSearchParams(location.search).get('s') ?? '';
+  const tag = /^[a-z0-9-]{1,32}$/.test(given) ? given : '';
+  if (windows) {
+    // Only Edge and Chrome say which processor it is. The other file runs on an Arm PC too, a little slower.
+    let arm = false;
+    try {
+      arm = (await navigator.userAgentData.getHighEntropyValues(['architecture'])).architecture === 'arm';
+    } catch (_) {}
+    const file = '/download/pc/PaneRelay-' + (arm ? 'arm64' : 'x64') + '.exe' + (tag ? '?s=' + tag : '');
+    document.getElementById('file').href = file;
+    setTimeout(() => { location.href = file; }, 600);
+    return;
+  }
+  document.getElementById('on-pc').hidden = true;
+  document.getElementById('elsewhere').hidden = false;
+  const a = document.getElementById('send');
+  const url = 'https://pane.video/pc?s=' + (tag || 'share');
+  a.addEventListener('click', async e => {
+    e.preventDefault();
+    try {
+      if (navigator.share) await navigator.share({ title: 'Pane Relay for Windows', url });
+      else {
+        await navigator.clipboard.writeText(url);
+        a.textContent = 'Link copied';
+      }
+    } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>
