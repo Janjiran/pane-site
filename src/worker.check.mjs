@@ -77,6 +77,7 @@ assert.equal((await visit('/download/missing.dmg')).status, 404);
 const EDGE = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0';
 got = await visit('/download/pc/PaneRelay-arm64.exe?s=app-setup', { ua: EDGE });
 assert.deepEqual([got.event, got.props.file, got.props.device, got.props.source], ['relay_downloaded', 'pc/PaneRelay-arm64.exe', 'windows', 'app-setup']);
+assert.equal(got.props.platform, 'windows');
 assert.equal(got.response.headers.get('content-disposition'), 'attachment; filename="PaneRelay.exe"');
 assert.equal((await visit('/download/pc/latest.json')).event, undefined);
 assert.equal((await visit('/download/pc/pane-relay-x64.exe', { ua: 'PaneRelay/1.0.1 (windows)' })).event, 'relay_update_downloaded');

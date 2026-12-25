@@ -61,10 +61,11 @@ export default {
       // Pane Relay updating itself (`PaneRelay/<version>`, 1.4 on) is not a new download: counted apart, so
       // `relay_downloaded` stays comparable with the hosts that start for the first time.
       const updating = /^PaneRelay\/(\d+(?:\.\d+){0,3})\b/.exec(request.headers.get('user-agent') ?? '');
+      const platform = match[1].startsWith('pc/') ? 'windows' : 'macos';
       ctx.waitUntil(
         updating
-          ? capture(env, 'relay_update_downloaded', { file: match[1], from_version: updating[1] })
-          : capture(env, 'relay_downloaded', { file: match[1], device: device(request, from), source: from }),
+          ? capture(env, 'relay_update_downloaded', { file: match[1], platform, from_version: updating[1] })
+          : capture(env, 'relay_downloaded', { file: match[1], platform, device: device(request, from), source: from }),
       );
     }
     const headers = new Headers();
