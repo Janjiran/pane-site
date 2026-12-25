@@ -1,5 +1,6 @@
 // Static site plus `/download/<file>` served from the R2 bucket (the notarized Pane Relay DMG, uploaded
-// by pane-agent/scripts/release.sh). Everything else is a static asset.
+// by pane-agent/scripts/release.sh) and `/download/pc/<file>`, Pane Relay for Windows (pane-relay-pc/release/README.md).
+// Everything else is a static asset.
 import { renderSVG } from 'uqr';
 
 const BOT = /bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless|lighthouse|facebookexternalhit|whatsapp/i;
@@ -49,12 +50,12 @@ export default {
     const go = /^\/(go|qr)\/([^/]+?)(?:\.svg)?$/.exec(url.pathname);
     if (go) return go[1] === 'go' ? storeLink(request, env, ctx, url, source(go[2])) : qr(source(go[2]));
     if (Object.hasOwn(MOVED, url.pathname)) return Response.redirect(new URL(MOVED[url.pathname], url).toString(), 302);
-    const match = /^\/download\/([A-Za-z0-9._-]+)$/.exec(url.pathname);
+    const match = /^\/download\/((?:pc\/)?[A-Za-z0-9._-]+)$/.exec(url.pathname);
     if (!match) return page(request, env, ctx, url);
     const object = await env.DOWNLOADS.get(match[1]);
     if (!object) return new Response('Not found', { status: 404 });
-    // Only the DMG: the app's own update check fetches latest.json from here a few times a day.
-    if (request.method === 'GET' && match[1].endsWith('.dmg') && firstChunk(request) && !BOT.test(request.headers.get('user-agent') ?? '')) {
+    // Only the DMG and the PC's setup: the apps' own update checks fetch latest.json from here a few times a day.
+    if (request.method === 'GET' && /\.(dmg|exe)$/.test(match[1]) && firstChunk(request) && !BOT.test(request.headers.get('user-agent') ?? '')) {
       // `s` says which page or app screen the download came from (`/get` passes its own source on).
       const from = source(url.searchParams.get('s'));
       // Pane Relay updating itself (`PaneRelay/<version>`, 1.4 on) is not a new download: counted apart, so
@@ -69,7 +70,9 @@ export default {
     const headers = new Headers();
     object.writeHttpMetadata(headers);
     headers.set('etag', object.httpEtag);
-    headers.set('content-disposition', `attachment; filename="${match[1]}"`);
+    // On a PC the file is just PaneRelay.exe, whichever processor it is for.
+    const name = match[1].replace(/^pc\//, '').replace(/^PaneRelay-(x64|arm64)\.exe$/, 'PaneRelay.exe');
+    headers.set('content-disposition', `attachment; filename="${name}"`);
     headers.set('cache-control', 'public, max-age=300');
     return new Response(request.method === 'HEAD' ? null : object.body, { headers });
   },
@@ -183,7 +186,7 @@ function firstChunk(request) {
 }
 
 /**
- * phone, tablet, mac or other, from the user agent. An iPad asks for the desktop site and reads as a Mac, so a
+ * phone, tablet, mac, windows or other, from the user agent. An iPad asks for the desktop site and reads as a Mac, so a
  * visit that came from the app's own links (`app-…`, which only open on an iPhone or iPad) counts as a tablet.
  */
 function device(request, from) {
@@ -191,6 +194,7 @@ function device(request, from) {
   if (/iPhone|iPod|Android.*Mobile/.test(ua)) return 'phone';
   if (/iPad|Android/.test(ua)) return 'tablet';
   if (/Macintosh/.test(ua)) return from?.startsWith('app-') ? 'tablet' : 'mac';
+  if (/Windows NT/.test(ua)) return 'windows';
   return 'other';
 }
 
