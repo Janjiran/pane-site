@@ -1,8 +1,28 @@
 // Static site plus `/download/<file>` served from the R2 bucket (the notarized Pane Relay DMG, uploaded
 // by pane-agent/scripts/release.sh). Everything else is a static asset.
+import { renderSVG } from 'uqr';
+
 const BOT = /bot|crawl|spider|slurp|preview|monitor|curl|wget|python|headless|lighthouse|facebookexternalhit|whatsapp/i;
 /** A source tag carried by a link: the app's `s=app-…`, `/get/<source>`, the pages' own download buttons. */
 const SOURCE = /^[a-z0-9-]{1,32}$/;
+/** Pane in the App Store; `ct` is Apple's campaign token, so App Store Connect counts by the same tag as we do. */
+const STORE = 'https://apps.apple.com/app/apple-store/id6823900085?pt=119670565&mt=8&ct=';
+/**
+ * AI assistants. `user`: the assistant opened the page to answer someone right now; `index`: its crawler was collecting
+ * pages for later. Counted apart from people (`ai_read`), to see which pages the answers about Pane rest on.
+ */
+const ASSISTANTS = [
+  [/ChatGPT-User/i, 'chatgpt', 'user'],
+  [/OAI-SearchBot|GPTBot/i, 'chatgpt', 'index'],
+  [/Claude-User/i, 'claude', 'user'],
+  [/ClaudeBot|Claude-SearchBot/i, 'claude', 'index'],
+  [/Perplexity-User/i, 'perplexity', 'user'],
+  [/PerplexityBot/i, 'perplexity', 'index'],
+  [/MistralAI-User/i, 'mistral', 'user'],
+  [/DuckAssistBot/i, 'duckduckgo', 'user'],
+];
+/** Addresses people and assistants guess. */
+const MOVED = { '/pricing': '/relay#pricing', '/terms': 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' };
 
 export default {
   async fetch(request, env, ctx) {
@@ -26,6 +46,9 @@ export default {
     if (url.pathname === '/i/tab') return installer(request, env, ctx, url);
     const install = /^\/i(?:\/(already|opened|updated|failed-[a-z]{1,16}))?$/.exec(url.pathname);
     if (install) return installer(request, env, ctx, url, install[1]);
+    const go = /^\/(go|qr)\/([^/]+?)(?:\.svg)?$/.exec(url.pathname);
+    if (go) return go[1] === 'go' ? storeLink(request, env, ctx, url, source(go[2])) : qr(source(go[2]));
+    if (Object.hasOwn(MOVED, url.pathname)) return Response.redirect(new URL(MOVED[url.pathname], url).toString(), 302);
     const match = /^\/download\/([A-Za-z0-9._-]+)$/.exec(url.pathname);
     if (!match) return page(request, env, ctx, url);
     const object = await env.DOWNLOADS.get(match[1]);
@@ -75,6 +98,40 @@ async function installer(request, env, ctx, url, step) {
   });
 }
 
+/**
+ * `/go/<tag>`: the one link for everything we post, so each place has its own tag. An iPhone or iPad goes on to the App
+ * Store with the tag as Apple's campaign token. Anything else lands on the home page, which carries the tag on and shows
+ * a code to scan. Counted as `store_link` with `via` = `link`.
+ * The App Store buttons on our pages keep their plain address and report a tap here with a POST (`via` = `button`,
+ * js/store-links.js).
+ */
+function storeLink(request, env, ctx, url, tag) {
+  if (!tag) return Response.redirect(`${url.origin}/`, 302);
+  const from = device(request);
+  const count = (via, more) => ctx.waitUntil(capture(env, 'store_link', { tag, via, device: from, ...more }));
+  if (request.method === 'POST') {
+    const page = url.searchParams.get('p') ?? '';
+    if (request.headers.get('sec-fetch-site') === 'same-origin' && !BOT.test(request.headers.get('user-agent') ?? '')) {
+      count('button', { $pathname: /^\/[a-z0-9-/]{0,80}$/.test(page) ? page : undefined });
+    }
+    return new Response(null, { status: 204 });
+  }
+  if (request.method === 'GET' && visitor(request)) count('link', { $referring_domain: referrer(request) });
+  const apple = /iPhone|iPod|iPad/.test(request.headers.get('user-agent') ?? '');
+  return new Response(null, {
+    status: 302,
+    headers: { location: apple ? STORE + tag : `${url.origin}/?s=${tag}`, 'cache-control': 'no-store', vary: 'user-agent' },
+  });
+}
+
+/** `/qr/<tag>.svg`: the code a Mac visitor scans with the iPhone camera. It holds `pane.video/go/<tag>`. */
+function qr(tag) {
+  if (!tag) return new Response('Not found', { status: 404 });
+  return new Response(renderSVG(`https://pane.video/go/${tag}`, { border: 2, ecc: 'M' }), {
+    headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=604800', 'strict-transport-security': 'max-age=31536000' },
+  });
+}
+
 /** A static asset. Pages are counted (no cookie, no identifier); images may be cached for a week. */
 async function page(request, env, ctx, url) {
   // `/get/<source>` is `/get` with the source in the path: the app types that address into Spotlight on the
@@ -86,6 +143,9 @@ async function page(request, env, ctx, url) {
   response.headers.set('strict-transport-security', 'max-age=31536000');
   if (url.pathname.startsWith('/img/') && asset.status === 200) response.headers.set('cache-control', 'public, max-age=604800');
   const isPage = request.method === 'GET' && asset.status === 200 && (asset.headers.get('content-type') ?? '').includes('text/html');
+  const readable = isPage || pathname === '/llms.txt';
+  const assistant = readable && request.method === 'GET' && asset.status === 200 && ASSISTANTS.find(([ua]) => ua.test(request.headers.get('user-agent') ?? ''));
+  if (assistant) ctx.waitUntil(capture(env, 'ai_read', { assistant: assistant[1], kind: assistant[2], $pathname: pathname }));
   if (isPage && !url.pathname.startsWith('/review') && visitor(request)) {
     // Where a link to the page came from: the app's own links and the "send to my Mac" share carry `s`.
     const from = source(alias?.[1] ?? url.searchParams.get('s') ?? url.searchParams.get('utm_source'));

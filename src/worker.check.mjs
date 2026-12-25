@@ -32,7 +32,7 @@ async function visit(path, { ua = SAFARI_MAC, navigate = true, headers = {}, met
   });
   const response = await worker.fetch(request, env, { waitUntil: (p) => waiting.push(p) });
   await Promise.all(waiting);
-  return { status: response.status, event: sent[0]?.event, props: sent[0]?.properties };
+  return { status: response.status, location: response.headers.get('location'), event: sent[0]?.event, props: sent[0]?.properties, response };
 }
 
 // Page views: a person's navigation counts, with where it came from.
@@ -94,6 +94,35 @@ got = await visit('/download/PaneRelay.dmg?s=update', { ua: 'PaneRelay/1.4.0', n
 assert.deepEqual([got.status, got.event, got.props.file, got.props.from_version], [200, 'relay_update_downloaded', 'PaneRelay.dmg', '1.4.0']);
 assert.equal(got.props.device, undefined);
 assert.equal((await visit('/download/PaneRelay.dmg?s=update', { ua: 'PaneRelay/1.4.0', navigate: false, headers: { range: 'bytes=4096-' } })).event, undefined);
+
+// `/go/<tag>`: a phone goes to the App Store with the tag, a computer to the home page that carries it on.
+got = await visit('/go/reddit-macapps', { ua: SAFARI_IPHONE, headers: { referer: 'https://www.reddit.com/r/macapps' } });
+assert.equal(got.status, 302);
+assert.equal(new URL(got.location).hostname, 'apps.apple.com');
+assert.equal(new URL(got.location).searchParams.get('ct'), 'reddit-macapps');
+assert.deepEqual([got.event, got.props.tag, got.props.via, got.props.device, got.props.$referring_domain], ['store_link', 'reddit-macapps', 'link', 'phone', 'www.reddit.com']);
+got = await visit('/go/hn');
+assert.deepEqual([got.status, got.location, got.props.device], [302, 'https://pane.video/?s=hn', 'mac']);
+got = await visit('/go/%3Cscript%3E');
+assert.deepEqual([got.status, got.location, got.event], [302, 'https://pane.video/', undefined]);
+assert.equal((await visit('/go/hn', { ua: 'Mozilla/5.0 (compatible; Twitterbot/1.0)' })).event, undefined);
+got = await visit('/go/site-home?p=/relay', { method: 'POST', navigate: false, headers: { 'sec-fetch-site': 'same-origin' } });
+assert.deepEqual([got.status, got.event, got.props.via, got.props.$pathname], [204, 'store_link', 'button', '/relay']);
+assert.equal((await visit('/go/site-home', { method: 'POST', navigate: false, headers: { 'sec-fetch-site': 'cross-site' } })).event, undefined);
+got = await visit('/qr/qr-home.svg', { navigate: false });
+assert.equal(got.response.headers.get('content-type'), 'image/svg+xml');
+assert.match(await got.response.text(), /^<svg/);
+assert.equal(got.event, undefined);
+
+// Addresses people and assistants guess.
+assert.deepEqual([(await visit('/pricing')).status, (await visit('/pricing')).location], [302, 'https://pane.video/relay#pricing']);
+assert.equal(new URL((await visit('/terms')).location).hostname, 'www.apple.com');
+
+// An assistant reading a page is counted apart from people.
+got = await visit('/support', { ua: 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot' });
+assert.deepEqual([got.event, got.props.assistant, got.props.kind, got.props.$pathname], ['ai_read', 'chatgpt', 'user', '/support']);
+got = await visit('/', { ua: 'Mozilla/5.0 (compatible; ClaudeBot/1.0)', navigate: false });
+assert.deepEqual([got.props.assistant, got.props.kind], ['claude', 'index']);
 
 // Old addresses still redirect.
 assert.equal((await visit('/relay.html')).status, 301);
