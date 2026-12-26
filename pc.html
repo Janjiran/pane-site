@@ -30,8 +30,10 @@
       <p class="meta">Nothing happened? <a id="file" href="/download/pc/PaneRelay-x64.exe">Download Pane Relay for Windows</a> (Windows 10 or 11, Home too).</p>
       <h2>Three steps on this PC</h2>
       <ol>
-        <li>Open <strong>PaneRelay.exe</strong> from the browser’s downloads list. If the browser asks whether to keep it, choose <strong>Keep</strong>.</li>
-        <li>Windows doesn’t know the app yet. Choose <strong>More info</strong>, then <strong>Run anyway</strong>, then <strong>Yes</strong>.</li>
+        <li class="other">Open <strong>PaneRelay.exe</strong> from the browser’s downloads list. If the browser asks whether to keep it, choose <strong>Keep</strong>.</li>
+        <li class="other">Windows doesn’t know the app yet. Choose <strong>More info</strong>, then <strong>Run anyway</strong>, then <strong>Yes</strong>.</li>
+        <li class="edge" hidden>Edge holds a new app back. In its downloads list, point at <strong>PaneRelay.exe</strong>, open <strong>⋯</strong> and choose <strong>Keep</strong>.</li>
+        <li class="edge" hidden>Click the small arrow next to <strong>Delete</strong> and choose <strong>Keep anyway</strong>. Pane Relay opens. Choose <strong>Yes</strong>.</li>
         <li>Pane Relay shows a code. Point the iPhone or iPad camera at it: Pane opens and adds this PC.</li>
       </ol>
       <h3>No Pane on the phone yet?</h3>
@@ -67,6 +69,11 @@
   const given = new URLSearchParams(location.search).get('s') ?? '';
   const tag = /^[a-z0-9-]{1,32}$/.test(given) ? given : '';
   if (windows) {
+    // Edge asks in its own way, and then Windows doesn't ask about the file again (Windows 11, seen on 26 Dec 2026).
+    if (/ Edg\//.test(navigator.userAgent)) {
+      document.querySelectorAll('.other').forEach(e => { e.hidden = true; });
+      document.querySelectorAll('.edge').forEach(e => { e.hidden = false; });
+    }
     // Only Edge and Chrome say which processor it is. The other file runs on an Arm PC too, a little slower.
     let arm = false;
     try {
