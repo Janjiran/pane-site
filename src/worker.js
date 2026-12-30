@@ -51,7 +51,7 @@ export default {
     if (Object.hasOwn(MOVED, url.pathname)) return Response.redirect(new URL(MOVED[url.pathname], url).toString(), 302);
     const match = /^\/download\/([A-Za-z0-9._-]+)$/.exec(url.pathname);
     if (!match) return page(request, env, ctx, url);
-    const object = await env.DOWNLOADS.get(match[1]);
+    const { object, part, tooFar } = await file(env, match[1], request);
     if (!object) return new Response('Not found', { status: 404 });
     // Only the DMG: the app's own update check fetches latest.json from here a few times a day.
     if (request.method === 'GET' && match[1].endsWith('.dmg') && firstChunk(request) && !BOT.test(request.headers.get('user-agent') ?? '')) {
@@ -71,9 +71,37 @@ export default {
     headers.set('etag', object.httpEtag);
     headers.set('content-disposition', `attachment; filename="${match[1]}"`);
     headers.set('cache-control', 'public, max-age=300');
-    return new Response(request.method === 'HEAD' ? null : object.body, { headers });
+    headers.set('accept-ranges', 'bytes');
+    if (tooFar) {
+      headers.set('content-range', `bytes */${object.size}`);
+      return new Response(null, { status: 416, headers });
+    }
+    if (part) headers.set('content-range', `bytes ${part.offset}-${part.offset + part.length - 1}/${object.size}`);
+    return new Response(request.method === 'HEAD' ? null : object.body, { status: part ? 206 : 200, headers });
   },
 };
+
+/**
+ * The file from the bucket, or only the part that was asked for (`Range`), so that a download that broke off goes on
+ * where it stopped. Before, Safari got the whole file again and began at zero (seen 30 Dec 2026). `If-Range` names the
+ * file the first part came from: after a release it is another one, and then the whole new file is sent. Several ranges
+ * at once, or one that makes no sense, get the whole file, as HTTP allows.
+ */
+async function file(env, name, request) {
+  const range = request.method === 'GET' && /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') ?? '');
+  if (!range || (!range[1] && !range[2])) return { object: await env.DOWNLOADS.get(name) };
+  const head = await env.DOWNLOADS.head(name);
+  if (!head) return { object: null };
+  const only = request.headers.get('if-range');
+  const first = range[1] ? Number(range[1]) : Math.max(0, head.size - Number(range[2]));
+  const last = range[1] && range[2] ? Math.min(Number(range[2]), head.size - 1) : head.size - 1;
+  if ((only && only !== head.httpEtag) || (range[1] && range[2] && Number(range[2]) < first)) return { object: await env.DOWNLOADS.get(name) };
+  if (first >= head.size || (!range[1] && Number(range[2]) === 0)) return { object: head, tooFar: true };
+  const part = { offset: first, length: last - first + 1 };
+  // The same file as a moment ago, else its parts would not fit together.
+  const object = await env.DOWNLOADS.get(name, { range: part, onlyIf: { etagMatches: head.etag } });
+  return object?.body ? { object, part } : { object: await env.DOWNLOADS.get(name) };
+}
 
 /**
  * The installer script as plain text, never cached, and its steps as `relay_install` events: `started` when curl

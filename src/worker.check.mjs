@@ -12,13 +12,19 @@ globalThis.fetch = async (_url, init) => {
   return new Response('{}');
 };
 
+const FILE = { body: '0123456789', size: 10, etag: '1', httpEtag: '"1"', writeHttpMetadata: () => undefined };
 const env = {
   POSTHOG_HOST: 'https://posthog.invalid',
   POSTHOG_KEY: 'test',
   ASSETS: { fetch: async () => new Response('<html></html>', { headers: { 'content-type': 'text/html' } }) },
   DOWNLOADS: {
-    get: async (name) =>
-      name === 'missing.dmg' ? null : { body: 'dmg', httpEtag: '"1"', writeHttpMetadata: () => undefined },
+    head: async (name) => (name === 'missing.dmg' ? null : { ...FILE, body: undefined }),
+    get: async (name, options) => {
+      if (name === 'missing.dmg') return null;
+      if (options?.onlyIf && options.onlyIf.etagMatches !== FILE.etag) return { ...FILE, body: undefined };
+      const { offset = 0, length = FILE.size } = options?.range ?? {};
+      return { ...FILE, body: FILE.body.slice(offset, offset + length) };
+    },
   },
 };
 
@@ -72,6 +78,25 @@ assert.equal((await visit('/download/PaneRelay.dmg', { method: 'HEAD' })).event,
 assert.equal((await visit('/download/latest.json')).event, undefined);
 assert.equal((await visit('/download/PaneRelay.dmg', { ua: 'curl/8.7.1' })).event, undefined);
 assert.equal((await visit('/download/missing.dmg')).status, 404);
+
+// A download that broke off goes on where it stopped. Whatever can't be answered in parts gets the whole file.
+const ranged = async (range, more = {}) => {
+  const { response, event } = await visit('/download/PaneRelay.dmg', { headers: { range, ...more } });
+  return [response.status, response.headers.get('content-range'), await response.text(), event];
+};
+assert.deepEqual(await ranged('bytes=4-'), [206, 'bytes 4-9/10', '456789', undefined]);
+assert.deepEqual(await ranged('bytes=4-6'), [206, 'bytes 4-6/10', '456', undefined]);
+assert.deepEqual(await ranged('bytes=0-3'), [206, 'bytes 0-3/10', '0123', 'relay_downloaded']);
+assert.deepEqual(await ranged('bytes=8-99'), [206, 'bytes 8-9/10', '89', undefined]);
+assert.deepEqual(await ranged('bytes=-3'), [206, 'bytes 7-9/10', '789', undefined]);
+assert.deepEqual(await ranged('bytes=4-', { 'if-range': '"1"' }), [206, 'bytes 4-9/10', '456789', undefined]);
+assert.deepEqual((await ranged('bytes=4-', { 'if-range': '"old"' })).slice(0, 3), [200, null, '0123456789']);
+assert.deepEqual((await ranged('bytes=10-')).slice(0, 3), [416, 'bytes */10', '']);
+for (const odd of ['bytes=6-4', 'bytes=0-1,4-5', 'bytes=-', 'lines=1-2'])
+  assert.deepEqual((await ranged(odd)).slice(0, 3), [200, null, '0123456789'], odd);
+assert.equal((await visit('/download/missing.dmg', { headers: { range: 'bytes=4-' } })).status, 404);
+got = await visit('/download/PaneRelay.dmg', { method: 'HEAD', headers: { range: 'bytes=4-' } });
+assert.deepEqual([got.status, got.response.headers.get('accept-ranges')], [200, 'bytes']);
 
 // The installer: the script as plain text for curl, counted as a start; its steps as it reports them.
 const INSTALLER = 'PaneRelayInstaller/1 (Macintosh)';
