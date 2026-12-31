@@ -21,3 +21,5 @@ The three moving 3D pictures (the logo, the keys and the Pane Relay scene) are l
 - PostHog events from the Worker: `$pageview`, `store_link` (`tag`, `via` = `link` or `button`, `device`), `ai_read` (`assistant`, `kind` = `user` or `index`, `$pathname`), `relay_downloaded`, `relay_install`.
 - Test locally without counting: `npx wrangler dev --var DEV:1 --var POSTHOG_KEY:""`.
 - The Worker uses `uqr`, so run `pnpm install` before a deploy.
+
+`app/switches.json` turns features of the app on and off (from Pane 2.0). Before a change run `node tools/switches.mjs <this file>` in the `pane` repository, and read `docs/switches.md` there. It is public: no notes about people or plans in it.

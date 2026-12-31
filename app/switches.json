@@ -1,0 +1,12 @@
+{
+  "switches": {
+    "pc_windows": { "value": true },
+    "pc_linux": { "value": true },
+    "setup_after_paying": { "value": false },
+    "resume_without_tap": { "value": true },
+    "install_by_typing": { "value": "steps" },
+    "relay_smooth_video": { "value": false },
+    "waiting_push": { "value": false },
+    "connect_ai": { "value": false }
+  }
+}
