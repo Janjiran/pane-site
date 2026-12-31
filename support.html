@@ -133,6 +133,9 @@
     <h3 id="local-network">Local Network permission</h3>
     <p>The first time Pane scans for Macs or connects on your Wi-Fi, iOS asks to allow <strong>Local Network</strong> access (“Pane looks for computers with Screen Sharing on your network and connects to them.”). If you tapped <strong>Don’t Allow</strong>, <strong>Macs on this network</strong> stays empty and <code>.local</code> names and local IP addresses fail with <strong>Can’t reach</strong>. Turn it on in <strong>Settings › Apps › Pane › Local Network</strong> (or Settings › Privacy &amp; Security › Local Network), then tap <strong>Scan again</strong>. Connections over Tailscale do not use the local network and are not affected.</p>
 
+    <h3 id="black-screen">The Mac’s own screen stays black</h3>
+    <p>With <strong>Use this iPhone as the display</strong>, the Mac’s own screens are off while you are connected. They come back when you disconnect, or about 15 seconds after you leave Pane. If a screen stays black, open Pane on your iPhone or iPad and tap <strong>Disconnect</strong>. If you don’t have it with you, hold the Mac’s power button until it turns off, then turn it on again. Anything you haven’t saved is lost.</p>
+
     <h3 id="encryption">Is the connection encrypted?</h3>
     <p>Pane talks VNC directly to your Mac. Your login is encrypted; the screen, keystrokes and clipboard are not, so use it on your own Wi-Fi or through Pane Relay or a VPN when away. Section 2 above explains how to set Tailscale up; it encrypts the whole connection end to end.</p>
 
