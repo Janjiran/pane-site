@@ -136,7 +136,7 @@ async function installer(request, env, ctx, url, step) {
 function storeLink(request, env, ctx, url, tag) {
   if (!tag) return Response.redirect(`${url.origin}/`, 302);
   const from = device(request);
-  const count = (via, more) => ctx.waitUntil(capture(env, 'store_link', { tag, via, device: from, ...more }));
+  const count = (via, more) => ctx.waitUntil(capture(env, 'store_link', { tag, via, device: from, system: system(request), ...more }));
   if (request.method === 'POST') {
     const page = url.searchParams.get('p') ?? '';
     if (request.headers.get('sec-fetch-site') === 'same-origin' && !BOT.test(request.headers.get('user-agent') ?? '')) {
@@ -182,6 +182,7 @@ async function page(request, env, ctx, url) {
       $current_url: `${url.origin}${pathname}`,
       $referring_domain: referrer(request),
       device: device(request, from),
+      system: system(request, from),
       source: from,
     }));
   }
@@ -220,6 +221,13 @@ function device(request, from) {
   if (/iPad|Android/.test(ua)) return 'tablet';
   if (/Macintosh/.test(ua)) return from?.startsWith('app-') ? 'tablet' : 'mac';
   return 'other';
+}
+
+/** android, ios or other. An iPad reads as a Mac here too: `ios` only when the visit came from the app's own links. */
+function system(request, from) {
+  const ua = request.headers.get('user-agent') ?? '';
+  if (/Android/.test(ua)) return 'android';
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && from?.startsWith('app-')) ? 'ios' : 'other';
 }
 
 /** The site that linked here, or `$direct`. Never the full referring address. */

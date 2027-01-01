@@ -54,8 +54,20 @@ assert.deepEqual([got.props.device, got.props.source], ['phone', 'app-about']);
 // An iPad asks for the desktop site: the app's own link gives it away.
 got = await visit('/relay?s=app-home');
 assert.equal(got.props.device, 'tablet');
+assert.equal(got.props.system, 'ios');
 got = await visit('/relay');
-assert.equal(got.props.device, 'mac');
+assert.deepEqual([got.props.device, got.props.system], ['mac', 'other']);
+// Android beside it, on a page and on a link to the App Store. Only the word goes out, never the browser's own text.
+const ANDROID = 'Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36';
+for (const [path, options] of [['/relay', {}], ['/go/hn', {}], ['/go/site-home?p=/relay', { method: 'POST', navigate: false, headers: { 'sec-fetch-site': 'same-origin' } }]]) {
+  got = await visit(path, { ua: ANDROID, ...options });
+  assert.deepEqual([got.props.device, got.props.system], ['phone', 'android'], path);
+  assert.ok(!/Pixel|Chrome|Mozilla/.test(JSON.stringify(got.props)), path);
+  got = await visit(path, { ua: ANDROID.replace(' Mobile', ''), ...options });
+  assert.deepEqual([got.props.device, got.props.system], ['tablet', 'android'], path);
+  got = await visit(path, { ua: SAFARI_IPHONE, ...options });
+  assert.deepEqual([got.props.device, got.props.system], ['phone', 'ios'], path);
+}
 
 // Not people: scripts without a navigation, crawlers by name, prefetches, an empty user agent.
 assert.equal((await visit('/', { navigate: false })).event, undefined);
