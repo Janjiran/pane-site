@@ -13,7 +13,7 @@ function load(path, device = 'desktop', share = true) {
   const location = { pathname, search, href };
   const ids = { 'on-mac': {}, 'on-phone': { hidden: true }, send: { addEventListener(_, fn) { this.click = fn; } } };
   const sections = {};
-  for (const [, name, hidden] of html.matchAll(/class="(by-camera|from-app|by-session|by-scan)"( hidden)?>/g)) {
+  for (const [, name, hidden] of html.matchAll(/class="(by-camera|by-session|by-scan)"( hidden)?>/g)) {
     (sections['.' + name] ??= []).push({ hidden: !!hidden });
   }
   const link = { href: dmg };
@@ -39,7 +39,7 @@ for (const tag of ['session', 'relay-by-hand', 'relay-options', 'relay-takeover'
   'relay-ask-stopped', 'relay-connect-failed', 'relay-outside']) {
   for (const path of ['/get?s=' + tag, '/get/' + tag]) {
     const page = load(path);
-    assert.deepEqual(page.visible, ['.from-app', tag === 'relay-outside' || tag === 'relay-connect-failed' ? '.by-scan' : '.by-session'], path);
+    assert.deepEqual(page.visible, [tag === 'relay-outside' || tag === 'relay-connect-failed' ? '.by-scan' : '.by-session'], path);
     assert.equal(page.link.href, dmg + '?s=' + tag);
     assert.equal(page.location.href, page.link.href);
     for (const device of ['phone', 'tablet']) {
@@ -57,4 +57,8 @@ for (const tag of ['', 'relay', 'share', 'app-about', 'relay-unknown', 'bad%20ta
   assert.equal(page.link.href, dmg + (tag && !tag.includes('%') ? '?s=' + tag : ''));
   assert.equal(await load('/get?s=' + tag, 'phone').send(), 'https://pane.video/get?s=share');
 }
+// The same two steps for everybody: what Safari and macOS ask, and a double-click. Nobody has to drag.
+const steps = html.match(/<ol>([\s\S]+?)<\/ol>/)[1];
+for (const word of ['<strong>Allow</strong>', 'Double-click', '<strong>Open</strong>']) assert.ok(steps.includes(word), word);
+assert.ok(!/\bdrag\b/i.test(html), 'Pane Relay moves itself to Applications');
 console.log('get.check: ok');
