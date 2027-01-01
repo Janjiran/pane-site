@@ -1,7 +1,7 @@
 {
   "switches": {
     "pc_windows": { "value": true },
-    "pc_linux": { "value": true },
+    "pc_linux": { "value": false },
     "setup_after_paying": { "value": false },
     "resume_without_tap": { "value": true },
     "install_by_typing": { "value": "steps" },
